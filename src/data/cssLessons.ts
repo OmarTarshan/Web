@@ -127,6 +127,11 @@ p {
   border: 2px solid purple;
   border-radius: 16px;
 }`
+    },
+    liveDemo: {
+      height: 112,
+      html: `<div class="demo-b1">border: 4px solid green</div><div class="demo-b2">border: 2px solid purple; border-radius: 16px</div>`,
+      css: `.demo-b1{border:4px solid #15803d;padding:8px 12px;margin-bottom:8px;font-weight:700;font-size:13px;}.demo-b2{border:2px solid #7e22ce;border-radius:16px;padding:8px 12px;font-weight:700;font-size:13px;background:#faf5ff;}`
     }
   },
   {
@@ -154,6 +159,11 @@ p {
   margin: 24px auto; /* توسيط أفقي تلقائي */
   box-sizing: border-box;
 }`
+    },
+    liveDemo: {
+      height: 118,
+      html: `<div class="m-outer"><div class="b-box"><div class="p-box">Content (padding inside border, margin outside)</div></div></div>`,
+      css: `.m-outer{background:#fef3c7;padding:12px;border:1px dashed #d97706;border-radius:8px;text-align:center;}.b-box{width:76%;margin:0 auto;border:3px solid #0284c7;background:#e0f2fe;padding:12px;border-radius:6px;}.p-box{background:#ffffff;padding:8px;font-size:13px;font-weight:700;color:#0f172a;border:1px dashed #0284c7;}`
     },
     examTip:
       'سؤال متكرر جداً: ما الفرق بين `padding` و`margin`؟ الأول مسافة داخلية بين المحتوى والحد، والثاني مسافة خارجية خارج الحد. وكيف نوسّط `div`؟ بتحديد `width` مع `margin: auto;`.'

@@ -1,7 +1,20 @@
 import { useState } from 'react';
-import { Check, Copy, ExternalLink, Lightbulb, Play, Star } from 'lucide-react';
-import { CodeBlockData, LessonCard } from '../types';
+import {
+  Check,
+  Copy,
+  Download,
+  Eye,
+  EyeOff,
+  FileText,
+  Lightbulb,
+  MonitorPlay,
+  Play,
+  Star,
+  VideoOff
+} from 'lucide-react';
+import { CodeBlockData, LessonCard, LiveDemoData } from '../types';
 import { RichText } from '../utils/bdi';
+import { HighlightedCode } from '../utils/syntaxHighlight';
 
 interface LessonCardViewProps {
   lesson: LessonCard;
@@ -38,8 +51,37 @@ function CodeBlock({ block }: { block: CodeBlockData }) {
         </div>
       </div>
       <pre dir="ltr">
-        <code>{block.code}</code>
+        <HighlightedCode code={block.code} lang={block.lang} />
       </pre>
+    </div>
+  );
+}
+
+function VisualDemoPreview({ demo }: { demo: LiveDemoData }) {
+  const doc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 10px; background: #ffffff; color: #0f172a; }
+  ${demo.css || ''}
+</style>
+</head>
+<body>${demo.html}</body>
+</html>`;
+
+  return (
+    <div className="lesson-demo-box">
+      <div className="lesson-demo-head">
+        <span className="demo-badge">معاينة الناتج الفعلي (Live Output)</span>
+      </div>
+      <iframe
+        title="Visual Example Output"
+        className="lesson-demo-iframe"
+        style={{ height: `${demo.height || 130}px` }}
+        sandbox="allow-scripts"
+        srcDoc={doc}
+      />
     </div>
   );
 }
@@ -49,6 +91,9 @@ export function LessonCardView({
   isBookmarked,
   onToggleBookmark
 }: LessonCardViewProps) {
+  const [showVideo, setShowVideo] = useState(false);
+  const [showPdf, setShowPdf] = useState(false);
+
   return (
     <article className="neo-card lesson-card" id={lesson.id}>
       <div className="lesson-card-top">
@@ -56,8 +101,10 @@ export function LessonCardView({
           <span className="topic-pill" dir="ltr">
             {lesson.badge}
           </span>
-          {lesson.hasLocalSummary && (
-            <span className="meta-pill">ملخص محاضرة + ملف PDF</span>
+          {lesson.materialFile && (
+            <span className="meta-pill pdf-pill">
+              <FileText size={13} /> ملف PDF مرفق
+            </span>
           )}
         </div>
         <button
@@ -78,39 +125,107 @@ export function LessonCardView({
         {lesson.subtitle}
       </p>
 
-      {lesson.videoTitle && lesson.videoUrl && (
-        <div className="video-callout">
-          <div className="video-callout-info">
-            <span className="video-yt-badge" dir="ltr">
-              <Play size={13} fill="currentColor" /> YouTube #{lesson.videoNumber}
-            </span>
-            <span className="video-callout-title" dir="ltr">
-              {lesson.videoTitle}
-            </span>
+      {/* Inline Embedded YouTube Video Player (Lazy-loaded on click) */}
+      {lesson.videoId && lesson.videoTitle && (
+        <div className="video-module">
+          <div className="video-callout">
+            <div className="video-callout-info">
+              <span className="video-yt-badge" dir="ltr">
+                <MonitorPlay size={13} /> Video #{lesson.videoNumber}
+              </span>
+              <span className="video-callout-title" dir="ltr">
+                {lesson.videoTitle}
+              </span>
+            </div>
+            <button
+              type="button"
+              className={`btn-video-toggle ${showVideo ? 'open' : ''}`}
+              onClick={() => setShowVideo((v) => !v)}
+            >
+              {showVideo ? <VideoOff size={15} /> : <Play size={15} fill="currentColor" />}
+              <span>{showVideo ? 'إخفاء الفيديو' : 'عرض الفيديو'}</span>
+            </button>
           </div>
-          <a
-            href={lesson.videoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-yt"
-          >
-            <span>شاهد الفيديو</span>
-            <ExternalLink size={15} />
-          </a>
+
+          {showVideo && (
+            <div className="video-embed-wrap">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${lesson.videoId}?rel=0`}
+                title={lesson.videoTitle}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+          )}
         </div>
       )}
 
+      {/* Local ASP.NET Material File (Inline PDF Viewer + Direct Download) */}
+      {lesson.materialFile && (
+        <div className="material-module">
+          <div className="material-bar">
+            <div className="material-info">
+              <span className="material-icon-box">
+                <FileText size={16} />
+              </span>
+              <div>
+                <div className="material-title">{lesson.materialFile.label}</div>
+                <div className="material-filename" dir="ltr">
+                  {lesson.materialFile.name}
+                </div>
+              </div>
+            </div>
+            <div className="material-actions">
+              <button
+                type="button"
+                className={`btn-pdf-toggle ${showPdf ? 'open' : ''}`}
+                onClick={() => setShowPdf((v) => !v)}
+              >
+                {showPdf ? <EyeOff size={15} /> : <Eye size={15} />}
+                <span>{showPdf ? 'إخفاء المعاينة' : 'معاينة الملف'}</span>
+              </button>
+              <a
+                href={lesson.materialFile.url}
+                download={lesson.materialFile.name}
+                className="btn-pdf-download"
+              >
+                <Download size={15} />
+                <span>تحميل PDF</span>
+              </a>
+            </div>
+          </div>
+
+          {showPdf && (
+            <div className="pdf-viewer-wrap">
+              <iframe
+                src={`${lesson.materialFile.url}#view=FitH`}
+                title={lesson.materialFile.label}
+                className="pdf-viewer-iframe"
+              />
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Highlighted Summary Callout */}
       <div className="summary-box">
         <RichText text={lesson.summary} />
       </div>
 
-      <ul className="points-list">
+      {/* Structured Concept Cards instead of plain bullet walls */}
+      <div className="concept-cards-grid">
         {lesson.keyPoints.map((pt, i) => (
-          <li key={i}>
-            <RichText text={pt} />
-          </li>
+          <div key={i} className="concept-mini-card">
+            <span className="concept-index" dir="ltr">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div className="concept-body">
+              <RichText text={pt} />
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
 
       {lesson.table && (
         <div className="table-wrap">
@@ -139,6 +254,7 @@ export function LessonCardView({
 
       {lesson.codeExample && <CodeBlock block={lesson.codeExample} />}
       {lesson.extraCode && <CodeBlock block={lesson.extraCode} />}
+      {lesson.liveDemo && <VisualDemoPreview demo={lesson.liveDemo} />}
 
       {lesson.note && (
         <div className="note-box">

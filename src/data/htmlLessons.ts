@@ -145,6 +145,11 @@ export const htmlLessons: LessonCard[] = [
   </tr>
 </table>`
     },
+    liveDemo: {
+      height: 118,
+      html: `<table><caption>Student Grades</caption><tr><th>Name</th><th colspan="2">Courses</th></tr><tr><td>Ahmed</td><td>HTML</td><td>CSS</td></tr></table>`,
+      css: `table{width:100%;border-collapse:collapse;font-size:13px;}caption{font-weight:700;margin-bottom:6px;color:#0f172a;}th,td{border:1px solid #94a3b8;padding:6px 10px;text-align:left;}th{background:#f1f5f9;}`
+    },
     examTip:
       'تذكّر دائماً: `colspan` يدمج أفقياً عبر الأعمدة، بينما `rowspan` يدمج عمودياً عبر الصفوف، و`<caption>` يُكتب مباشرة بعد `<table>`.'
   },
@@ -205,6 +210,10 @@ function displayResult() {
   document.getElementById("myHeader").innerHTML = "Have a nice day!";
 }
 </script>`
+    },
+    liveDemo: {
+      height: 98,
+      html: `<h3 id="myHeader" style="margin:0 0 8px;color:#0f172a;">Hello World!</h3><button type="button" onclick="document.getElementById('myHeader').innerHTML='Have a nice day!'" style="padding:6px 12px;background:#ea580c;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">Change text</button>`
     },
     examTip:
       'نقطة امتحانية مضمونة: `id` فريد لعنصر واحد فقط ويُستخدم في `#id` و`Bookmarks` و`document.getElementById()`، بينما `class` قابل للتكرار على عدة عناصر.'

@@ -92,6 +92,11 @@ span.note {
   color: #fbbf24;
   font-weight: bold;
 }`
+    },
+    liveDemo: {
+      height: 185,
+      html: `<h3 id="myHeader" style="margin:0 0 10px;">World Capitals</h3><div class="city featured"><strong>Cairo</strong> — Capital of <span class="note">Egypt</span></div><div class="city"><strong>London</strong> — Capital of England</div>`,
+      css: `#myHeader{background:#dbeafe;color:#0f172a;padding:10px;text-align:center;border-radius:8px;font-size:15px;}.city{background:#1e293b;color:#fff;padding:10px 12px;margin:8px 0;border-radius:8px;font-size:13px;}.featured{border-left:5px solid #10b981;}span.note{color:#fbbf24;font-weight:700;}`
     }
   },
   {

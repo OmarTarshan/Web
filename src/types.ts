@@ -21,6 +21,18 @@ export interface TableData {
   rows: string[][];
 }
 
+export interface MaterialFileData {
+  name: string;
+  label: string;
+  url: string;
+}
+
+export interface LiveDemoData {
+  html: string;
+  css?: string;
+  height?: number;
+}
+
 export interface LessonCard {
   id: string;
   pillar: PillarId;
@@ -31,12 +43,15 @@ export interface LessonCard {
   keyPoints: string[];
   codeExample?: CodeBlockData;
   extraCode?: CodeBlockData;
+  liveDemo?: LiveDemoData;
   table?: TableData;
   note?: string;
   examTip?: string;
   videoNumber?: number;
+  videoId?: string;
   videoTitle?: string;
   videoUrl?: string;
+  materialFile?: MaterialFileData;
   hasLocalSummary?: boolean;
 }
 
@@ -62,6 +77,7 @@ export interface CompilerChallenge {
   hint: string;
   htmlPlaceholder: string;
   cssPlaceholder: string;
+  singlePlaceholder?: string;
   htmlSolution: string;
   cssSolution: string;
   validate: (doc: Document, win: Window) => ValidationResult;

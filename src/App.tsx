@@ -2,14 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Code2,
-  ExternalLink,
   FileCode2,
   GraduationCap,
   Layers,
   Menu,
   Moon,
   Palette,
-  PlayCircle,
   Search,
   Server,
   Sparkles,
@@ -23,7 +21,7 @@ import { ExamsView } from './components/ExamsView';
 import { FlashcardsView } from './components/FlashcardsView';
 import { LessonCardView } from './components/LessonCardView';
 import { LiveCompiler } from './components/LiveCompiler';
-import { ASPNET_PLAYLIST_URL, aspnetLessons } from './data/aspnetLessons';
+import { aspnetLessons } from './data/aspnetLessons';
 import { cssLessons } from './data/cssLessons';
 import { htmlLessons } from './data/htmlLessons';
 import { integrationLessons } from './data/integrationLessons';
@@ -388,31 +386,6 @@ export default function App() {
           </section>
         )}
 
-        {/* Quick-Switcher Bar when inside a specific section */}
-        {activeTab !== 'all' && !searchQuery && (
-          <div className="quick-switcher-bar">
-            <button
-              type="button"
-              className="quick-back-btn"
-              onClick={() => handleSelectTab('all')}
-            >
-              <span>كل الأقسام</span>
-            </button>
-            <div className="quick-pills">
-              {SECTIONS.map((sec) => (
-                <button
-                  key={sec.id}
-                  type="button"
-                  className={`quick-pill ${sec.themeClass} ${activeTab === sec.id ? 'active' : ''}`}
-                  onClick={() => handleSelectTab(sec.id)}
-                >
-                  {sec.group === 'pillar' ? <bdi dir="ltr">{sec.label}</bdi> : sec.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* Search Results View */}
         {searchQuery.trim() ? (
           <section className="search-results-section">
@@ -581,19 +554,12 @@ export default function App() {
                       المحور الرابع — <bdi dir="ltr">ASP.NET Web Forms</bdi>
                     </h2>
                     <p>
-                      المدخل النظري وملخصات منظمة لفيديوهات القائمة العشرة المطلوبة مع روابط مباشرة لمشاهدة كل فيديو على يوتيوب.
+                      شاهد جميع الفيديوهات العشرة مباشرة داخل الصفحة مع معاينة وتحميل ملفات المحاضرات (<bdi dir="ltr">PDF</bdi>) بدون مغادرة المنصة.
                     </p>
                   </div>
-                  <a
-                    href={ASPNET_PLAYLIST_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-playlist"
-                  >
-                    <PlayCircle size={18} />
-                    <span>قائمة اليوتيوب كاملة (10 فيديوهات)</span>
-                    <ExternalLink size={15} />
-                  </a>
+                  <span className="banner-pill" dir="ltr">
+                    ASP.NET • 10 VIDEOS + 8 PDFs
+                  </span>
                 </div>
                 {renderLessonList(aspnetLessons)}
               </section>

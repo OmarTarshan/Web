@@ -29,6 +29,11 @@ export const aspnetLessons: LessonCard[] = [
       ]
     },
     hasLocalSummary: true,
+    materialFile: {
+      name: 'lec0-intro-aspnet.pdf',
+      label: 'ملف المحاضرة التمهيدية — Introduction to ASP.NET (PDF)',
+      url: './asp-files/lec0-intro-aspnet.pdf'
+    },
     examTip:
       'سؤال كلاسيكي في الامتحان: كيف يعرض المتصفح صفحة `.aspx` رغم أنه لا يفهم `C#`؟ الإجابة: يقوم `IIS` عبر `ISAPI Filter` و`CLR` بتنفيذها على السيرفر وتحويلها إلى `HTML` خالص قبل إرسالها للمتصفح.'
   },
@@ -37,9 +42,15 @@ export const aspnetLessons: LessonCard[] = [
     pillar: 'aspnet',
     badge: 'Video 01',
     videoNumber: 1,
+    videoId: 'oRlPpWhqdXI',
     videoTitle: 'Create first project as a Web Forms ASP.NET Framework',
     videoUrl: 'https://www.youtube.com/watch?v=oRlPpWhqdXI&list=PL4bHiuqpTqHj-xFAj76ZEdaKSdhxIvjzb&index=1',
     hasLocalSummary: true,
+    materialFile: {
+      name: 'vid1-first-project.pdf',
+      label: 'ملف الفيديو 01 — Creating First Web Forms Project (PDF)',
+      url: './asp-files/vid1-first-project.pdf'
+    },
     title: 'إنشاء أول مشروع Web Forms ومفاهيم Web Location و Code-Behind',
     subtitle: 'File System vs HTTP vs FTP, IP/Port/DNS, Spaghetti Code vs Code-Behind',
     summary:
@@ -64,9 +75,15 @@ export const aspnetLessons: LessonCard[] = [
     pillar: 'aspnet',
     badge: 'Video 02',
     videoNumber: 2,
+    videoId: 'wfvcwrEi6A8',
     videoTitle: 'ASP.NET WEB FORMS (Post Back)',
     videoUrl: 'https://www.youtube.com/watch?v=wfvcwrEi6A8&list=PL4bHiuqpTqHj-xFAj76ZEdaKSdhxIvjzb&index=2',
     hasLocalSummary: true,
+    materialFile: {
+      name: 'vid2-postback.pdf',
+      label: 'ملف الفيديو 02 — PostBack Concept in Web Forms (PDF)',
+      url: './asp-files/vid2-postback.pdf'
+    },
     title: 'مفهوم PostBack وحدث Page_Load وخاصية IsPostBack',
     subtitle: 'Request + Response Cycle, Drag & Drop Toolbox & IsPostBack',
     summary:
@@ -102,6 +119,7 @@ export const aspnetLessons: LessonCard[] = [
     pillar: 'aspnet',
     badge: 'Video 03',
     videoNumber: 3,
+    videoId: 'ZIoOVXWNsPs',
     videoTitle: 'ASP.NET web forms Controls position',
     videoUrl: 'https://www.youtube.com/watch?v=ZIoOVXWNsPs&list=PL4bHiuqpTqHj-xFAj76ZEdaKSdhxIvjzb&index=3',
     title: 'التحكم في مواضع العناصر وترتيبها (Controls Positioning)',
@@ -121,9 +139,15 @@ export const aspnetLessons: LessonCard[] = [
     pillar: 'aspnet',
     badge: 'Video 04',
     videoNumber: 4,
+    videoId: 'IctPtcnpjyE',
     videoTitle: 'ContentPlaceHolder',
     videoUrl: 'https://www.youtube.com/watch?v=IctPtcnpjyE&list=PL4bHiuqpTqHj-xFAj76ZEdaKSdhxIvjzb&index=4',
     hasLocalSummary: true,
+    materialFile: {
+      name: 'vid4-master-page.pdf',
+      label: 'ملف الفيديو 04 — Site Branding & Master Page (PDF)',
+      url: './asp-files/vid4-master-page.pdf'
+    },
     title: 'توحيد تصميم الموقع: Master Page و ContentPlaceHolder',
     subtitle: 'Site Branding, SRS & Draft, .master Directive & ContentPlaceHolder',
     summary:
@@ -157,6 +181,7 @@ export const aspnetLessons: LessonCard[] = [
     pillar: 'aspnet',
     badge: 'Video 05',
     videoNumber: 5,
+    videoId: '98HQn0He1B8',
     videoTitle: 'Adding master page to Web form that not contain a Master page',
     videoUrl: 'https://www.youtube.com/watch?v=98HQn0He1B8&list=PL4bHiuqpTqHj-xFAj76ZEdaKSdhxIvjzb&index=5',
     title: 'ربط صفحة Web Form موجودة مسبقاً بـ Master Page',
@@ -187,9 +212,15 @@ export const aspnetLessons: LessonCard[] = [
     pillar: 'aspnet',
     badge: 'Video 06',
     videoNumber: 6,
+    videoId: 'RnSZLv8m2L4',
     videoTitle: 'Nested Master page',
     videoUrl: 'https://www.youtube.com/watch?v=RnSZLv8m2L4&list=PL4bHiuqpTqHj-xFAj76ZEdaKSdhxIvjzb&index=6',
     hasLocalSummary: true,
+    materialFile: {
+      name: 'vid6-nested-master-page.pdf',
+      label: 'ملف الفيديو 06 — Nested Master Page (PDF)',
+      url: './asp-files/vid6-nested-master-page.pdf'
+    },
     title: 'صفحات الماستر المتداخلة (Nested Master Pages)',
     subtitle: 'Multi-Level Layout Inheritance Hierarchy',
     summary:
@@ -208,6 +239,7 @@ export const aspnetLessons: LessonCard[] = [
     pillar: 'aspnet',
     badge: 'Video 07',
     videoNumber: 7,
+    videoId: 'qYkSfvtNZPE',
     videoTitle: 'Convert Design into ASP.NET Webforms',
     videoUrl: 'https://www.youtube.com/watch?v=qYkSfvtNZPE&list=PL4bHiuqpTqHj-xFAj76ZEdaKSdhxIvjzb&index=7',
     title: 'تحويل تصميم HTML/CSS جاهز إلى ASP.NET Master Page',
@@ -227,9 +259,15 @@ export const aspnetLessons: LessonCard[] = [
     pillar: 'aspnet',
     badge: 'Video 08',
     videoNumber: 8,
+    videoId: 'R0gNAIndOpg',
     videoTitle: 'ASP.NET Web froms Controlers | build html table with c# code',
     videoUrl: 'https://www.youtube.com/watch?v=R0gNAIndOpg&list=PL4bHiuqpTqHj-xFAj76ZEdaKSdhxIvjzb&index=8',
     hasLocalSummary: true,
+    materialFile: {
+      name: 'vid8-html-controls-table.pdf',
+      label: 'ملف الفيديو 08 — ASP.NET HtmlControls & HtmlTable (PDF)',
+      url: './asp-files/vid8-html-controls-table.pdf'
+    },
     title: 'أدوات ASP.NET وبناء جدول HTML ديناميكياً بكود C#',
     subtitle: 'Client vs Server Controls & System.Web.UI.HtmlControls (HtmlTable)',
     summary:
@@ -278,9 +316,15 @@ protected void Page_Load(object sender, EventArgs e)
     pillar: 'aspnet',
     badge: 'Video 09',
     videoNumber: 9,
+    videoId: 'DLBdZUNu0B0',
     videoTitle: 'Validation Controls in ASP .NET Web forms',
     videoUrl: 'https://www.youtube.com/watch?v=DLBdZUNu0B0&list=PL4bHiuqpTqHj-xFAj76ZEdaKSdhxIvjzb&index=9',
     hasLocalSummary: true,
+    materialFile: {
+      name: 'vid9-validation-controls.pdf',
+      label: 'ملف الفيديو 09 — ASP.NET Validation Controls (PDF)',
+      url: './asp-files/vid9-validation-controls.pdf'
+    },
     title: 'أدوات التحقق من البيانات الستة (Validation Controls & ValidationGroup)',
     subtitle: 'The 6 Built-in Validators, Core Properties & Validation Groups',
     summary:
@@ -310,9 +354,15 @@ protected void Page_Load(object sender, EventArgs e)
     pillar: 'aspnet',
     badge: 'Video 10',
     videoNumber: 10,
+    videoId: 'z3m0-xLHEjE',
     videoTitle: 'ASP.NET Web forms Custom Validation with server Side and client Side',
     videoUrl: 'https://www.youtube.com/watch?v=z3m0-xLHEjE&list=PL4bHiuqpTqHj-xFAj76ZEdaKSdhxIvjzb&index=10',
     hasLocalSummary: true,
+    materialFile: {
+      name: 'vid10-custom-validator.pdf',
+      label: 'ملف الفيديو 10 — CustomValidator Client & Server Side (PDF)',
+      url: './asp-files/vid10-custom-validator.pdf'
+    },
     title: 'التحقق المخصص (CustomValidator): الجمع بين Client-Side و Server-Side',
     subtitle: 'ClientValidationFunction (JS) + ServerValidate Event (C#)',
     summary:

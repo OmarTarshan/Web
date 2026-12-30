@@ -57,8 +57,9 @@ export const compilerChallenges: CompilerChallenge[] = [
       'محاذاة نص `<h1>` في المنتصف (`text-align: center`)'
     ],
     hint: 'اكتب `<h1>` و`<p>` في محرر `HTML`، ثم في محرر `CSS` اكتب قاعدة لـ `h1` تحدد `color: blue;` و`text-align: center;`.',
-    htmlPlaceholder: 'اكتب وسوم HTML هنا... مثال: <h1>...</h1> و <p>...</p>',
-    cssPlaceholder: 'اكتب قواعد CSS هنا... مثال: h1 { color: ...; text-align: ...; }',
+    htmlPlaceholder: '<!-- Write HTML here, e.g. <h1>Welcome</h1> and <p>...</p> -->',
+    cssPlaceholder: '/* Write CSS here, e.g. h1 { color: blue; text-align: center; } */',
+    singlePlaceholder: '<!-- Write HTML + <style>...</style> or inline style="..." here -->',
     htmlSolution: `<h1>Welcome to IT 201</h1>
 <p>Learning HTML and CSS together is fun and practical.</p>`,
     cssSolution: `h1 {
@@ -111,8 +112,9 @@ export const compilerChallenges: CompilerChallenge[] = [
       'زوايا دائرية `border-radius` أكبر من `0px`'
     ],
     hint: 'في `HTML` استخدم `<div class="card">...</div>`، وفي `CSS` استخدم `.card { border: 2px solid #0f172a; padding: 20px; border-radius: 12px; }`.',
-    htmlPlaceholder: 'أنشئ <div class="card"> وبداخلها <h2> و <p>...',
-    cssPlaceholder: 'نسّق .card بـ border و padding و border-radius...',
+    htmlPlaceholder: '<!-- Create <div class="card"> with <h2> and <p> inside -->',
+    cssPlaceholder: '/* Style .card with border, padding, and border-radius */',
+    singlePlaceholder: '<!-- Write <div class="card"> + <style>.card { ... }</style> -->',
     htmlSolution: `<div class="card">
   <h2>Cairo</h2>
   <p>The capital of Egypt and one of the largest cities in Africa.</p>
@@ -168,8 +170,9 @@ export const compilerChallenges: CompilerChallenge[] = [
       'تطبيق `border-collapse: collapse;` وحدود ظاهرة للخلايا'
     ],
     hint: 'ضع `<caption>` مباشرة بعد `<table>`، واستخدم `<th colspan="2">Courses</th>` ثم نسّق `table { border-collapse: collapse; }` و`th, td { border: 1px solid #334155; padding: 8px; }`.',
-    htmlPlaceholder: 'اكتب <table> مع <caption> و <tr> و <th> (بخاصية colspan) و <td>...',
-    cssPlaceholder: 'نسّق table و th و td باستخدام border-collapse و border...',
+    htmlPlaceholder: '<!-- Build <table> with <caption>, <tr>, <th colspan="2">, and <td> -->',
+    cssPlaceholder: '/* Style table { border-collapse: collapse; } and th, td borders */',
+    singlePlaceholder: '<!-- Write <table> + <style>table { border-collapse: collapse; }</style> -->',
     htmlSolution: `<table>
   <caption>IT 201 Schedule</caption>
   <tr>
@@ -245,8 +248,9 @@ th, td {
       'عناصر `.city` لها لون نص أبيض ولون خلفية مميز'
     ],
     hint: 'استخدم `#myHeader { background-color: lightblue; text-align: center; }` و`.city { background-color: tomato; color: white; padding: 10px; }`.',
-    htmlPlaceholder: 'اكتب عنصر بـ id="myHeader" وعنصرين بـ class="city"...',
-    cssPlaceholder: 'نسّق #myHeader و .city هنا...',
+    htmlPlaceholder: '<!-- Add <h1 id="myHeader"> and two elements with class="city" -->',
+    cssPlaceholder: '/* Style #myHeader and .city here */',
+    singlePlaceholder: '<!-- Write #myHeader and .city elements + <style>...</style> -->',
     htmlSolution: `<h1 id="myHeader">My Cities</h1>
 <h2 class="city">London</h2>
 <h2 class="city">Paris</h2>`,
@@ -310,8 +314,9 @@ th, td {
       'خلفية شبه شفافة باستخدام `rgba` (قيمة alpha أقل من 1 وأكبر من 0)'
     ],
     hint: 'استخدم `.box { width: 320px; margin: 20px auto; padding: 16px; background-color: rgba(12, 120, 55, 0.3); }`.',
-    htmlPlaceholder: 'اكتب <div class="box">...</div>...',
-    cssPlaceholder: 'حدد width و margin: auto و background-color: rgba(...)...',
+    htmlPlaceholder: '<!-- Add <div class="box">Centered Box</div> -->',
+    cssPlaceholder: '/* Set width, margin: auto, and background-color: rgba(...) */',
+    singlePlaceholder: '<!-- Write <div class="box"> + <style>.box { width: ...; margin: auto; }</style> -->',
     htmlSolution: `<div class="box">
   Centered Box with RGBA Transparency
 </div>`,
@@ -374,8 +379,9 @@ th, td {
       'زر إرسال (`<button type="submit">` أو `<input type="submit">`)'
     ],
     hint: 'تذكّر وضع خاصية `required` و`name` على حقول الإدخال داخل `<form>`.',
-    htmlPlaceholder: 'اكتب <form> وحقول email و password وزر submit...',
-    cssPlaceholder: 'اختياري: أضف تنسيقاً جميلاً للنموذج...',
+    htmlPlaceholder: '<!-- Build <form> with email (required + name), password (required), and submit button -->',
+    cssPlaceholder: '/* Optional: style form, input, and button */',
+    singlePlaceholder: '<!-- Write <form> with inputs and optional <style>...</style> -->',
     htmlSolution: `<form action="/submit" method="post">
   <label for="em">Email:</label>
   <input type="email" id="em" name="email" placeholder="student@uni.edu" required>
@@ -444,8 +450,9 @@ input {
       'إزالة الخط السفلي (`text-decoration: none`) من الروابط `a`'
     ],
     hint: 'نسّق `ul { list-style-type: none; display: flex; gap: 12px; }` و`a { text-decoration: none; }`.',
-    htmlPlaceholder: 'اكتب <ul> وبداخلها 3 عناصر <li> مع <a href="#">...</a>...',
-    cssPlaceholder: 'نسّق ul بـ list-style-type: none و display: flex ونسّق a...',
+    htmlPlaceholder: '<!-- Create <ul> containing at least 3 <li><a href="#">...</a></li> items -->',
+    cssPlaceholder: '/* Style ul (list-style-type: none; display: flex;) and a (text-decoration: none;) */',
+    singlePlaceholder: '<!-- Write <ul> nav links + <style>ul { display: flex; ... }</style> -->',
     htmlSolution: `<ul class="nav">
   <li><a href="#home">Home</a></li>
   <li><a href="#courses">Courses</a></li>
@@ -509,8 +516,9 @@ a {
       'عند النقر على الزر يتغير نص العنصر `#msg` فعلياً داخل الصفحة'
     ],
     hint: 'يمكنك كتابة `<button onclick="changeText()">Click</button>` مع `<script>function changeText(){ document.getElementById("msg").innerHTML = "Changed!"; }</script>`.',
-    htmlPlaceholder: 'اكتب عنصر id="msg" وزر button مع onclick ووسم <script>...',
-    cssPlaceholder: 'اختياري: نسّق العنوان والزر...',
+    htmlPlaceholder: '<!-- Add <h2 id="msg">Before</h2>, <button onclick="...">, and <script> -->',
+    cssPlaceholder: '/* Optional: style the heading and button */',
+    singlePlaceholder: '<!-- Write <h2 id="msg">, <button onclick="...">, <script>, and optional <style> -->',
     htmlSolution: `<h2 id="msg">Hello Student!</h2>
 <button type="button" onclick="changeMsg()">Update Text</button>
 

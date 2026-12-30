@@ -1,9 +1,11 @@
 import React from 'react';
 
 /**
- * Renders Arabic prose where backtick-delimited segments (e.g. `<h1>`, `getElementById()`)
- * are rendered as inline LTR technical badges wrapped in <bdi dir="ltr">.
- * Double-asterisk **text** renders as bold.
+ * Renders Arabic prose with clean RTL/LTR BiDi isolation:
+ * - Backtick-delimited segments (`<h1>`, `getElementById()`) render as subtle
+ *   LTR code chips wrapped in <bdi dir="ltr"> with unicode-bidi isolation so
+ *   surrounding Arabic parentheses never visually break or invert.
+ * - **bold** segments render as <strong>.
  */
 export function RichText({ text }: { text: string }) {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
@@ -13,13 +15,17 @@ export function RichText({ text }: { text: string }) {
         if (part.startsWith('`') && part.endsWith('`')) {
           const inner = part.slice(1, -1);
           return (
-            <code key={idx} className="inline-code">
-              <bdi dir="ltr">{inner}</bdi>
-            </code>
+            <bdi key={idx} dir="ltr" className="code-chip-wrap">
+              <code className="inline-code">{inner}</code>
+            </bdi>
           );
         }
         if (part.startsWith('**') && part.endsWith('**')) {
-          return <strong key={idx}>{part.slice(2, -2)}</strong>;
+          return (
+            <strong key={idx} className="prose-strong">
+              {part.slice(2, -2)}
+            </strong>
+          );
         }
         return <React.Fragment key={idx}>{part}</React.Fragment>;
       })}
