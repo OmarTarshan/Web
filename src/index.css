@@ -101,6 +101,7 @@ body {
   color: var(--text);
   line-height: 1.72;
   min-height: 100vh;
+  overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 

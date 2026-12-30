@@ -199,7 +199,7 @@ export function LessonCardView({
           {showPdf && (
             <div className="pdf-viewer-wrap">
               <iframe
-                src={`${lesson.materialFile.url}#view=FitH`}
+                src={`${lesson.materialFile.url}#navpanes=0&view=FitH`}
                 title={lesson.materialFile.label}
                 className="pdf-viewer-iframe"
               />
