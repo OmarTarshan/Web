@@ -15,6 +15,7 @@ import {
 import { CodeBlockData, LessonCard, LiveDemoData } from '../types';
 import { RichText } from '../utils/bdi';
 import { HighlightedCode } from '../utils/syntaxHighlight';
+import { PdfCanvasViewer } from './PdfCanvasViewer';
 
 interface LessonCardViewProps {
   lesson: LessonCard;
@@ -197,13 +198,11 @@ export function LessonCardView({
           </div>
 
           {showPdf && (
-            <div className="pdf-viewer-wrap">
-              <iframe
-                src={`${lesson.materialFile.url}#navpanes=0&view=FitH`}
-                title={lesson.materialFile.label}
-                className="pdf-viewer-iframe"
-              />
-            </div>
+            <PdfCanvasViewer
+              url={lesson.materialFile.url}
+              downloadName={lesson.materialFile.name}
+              title={lesson.materialFile.label}
+            />
           )}
         </div>
       )}
