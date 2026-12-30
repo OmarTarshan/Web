@@ -129,15 +129,27 @@ body {
   display: inline;
 }
 
+.en-term {
+  unicode-bidi: isolate;
+  font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--sec-accent, #2563eb);
+  letter-spacing: 0.01em;
+}
+
+[data-theme="dark"] .en-term {
+  color: #93c5fd;
+}
+
 .inline-code {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.83em;
+  font-size: 0.82em;
   font-weight: 600;
   background: var(--code-chip-bg);
   color: var(--code-chip-text);
   border: 1px solid var(--code-chip-border);
   border-radius: 5px;
-  padding: 0.5px 6px;
+  padding: 1px 6px;
   margin: 0 2px;
   display: inline;
   line-height: 1.5;
@@ -953,18 +965,21 @@ body {
   background: var(--surface-alt);
   border: 1.5px solid var(--border-color);
   border-right: 5px solid var(--sec-accent);
-  border-radius: 11px;
-  padding: 13px 16px;
-  margin-bottom: 16px;
-  font-size: 0.94rem;
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 18px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.82;
+  color: var(--text);
 }
 
 /* Structured Concept Mini-Cards Grid */
 .concept-cards-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 11px;
+  margin-bottom: 18px;
 }
 
 .concept-mini-card {
@@ -973,12 +988,22 @@ body {
   gap: 12px;
   min-width: 0;
   max-width: 100%;
-  background: var(--surface-alt);
+  background: var(--surface);
   border: 1.5px solid var(--code-chip-border);
+  border-right: 3.5px solid var(--sec-accent);
   border-radius: 11px;
-  padding: 11px 14px;
-  font-size: 0.91rem;
-  line-height: 1.75;
+  padding: 13px 16px;
+  font-size: 0.94rem;
+  line-height: 1.82;
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="dark"] .concept-mini-card {
+  background: var(--surface-alt);
+  border-color: #2d3b52;
+  border-right-color: var(--sec-accent);
+  box-shadow: none;
 }
 
 .concept-index {

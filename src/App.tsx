@@ -570,7 +570,7 @@ export default function App() {
                       <span className="credit-en-name" dir="ltr">Eng. Mahmoud Al Ojaly</span>
                     </div>
                     <p className="credit-text">
-                      شكر وتقدير لـ <strong>الباشمهندس محمود الأوچلي</strong> على مجهوده في إعداد وشرح سلسلة فيديوهات <bdi dir="ltr">ASP.NET Web Forms</bdi> وتبسيطها للطلاب.
+                      شكر خاص للباشمهندس <strong>محمود الأوچلي</strong> على مجهوده في شرح سلسلة فيديوهات <bdi dir="ltr">ASP.NET Web Forms</bdi>.
                     </p>
                   </div>
                 </div>
