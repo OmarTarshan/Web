@@ -561,6 +561,14 @@ export default function App() {
                     ASP.NET • 10 VIDEOS + 8 PDFs
                   </span>
                 </div>
+
+                <div className="credit-card">
+                  <div className="credit-badge">شكر وتقدير 🤍</div>
+                  <p className="credit-text">
+                    جزيل الشكر والتقدير لـ <strong>م. محمود الأوچلي (<bdi dir="ltr">Eng. Mahmoud El-Ogly</bdi>)</strong> على مجهوده الرائع في إعداد وشرح سلسلة فيديوهات <bdi dir="ltr">ASP.NET Web Forms</bdi> وتبسيطها للطلاب.
+                  </p>
+                </div>
+
                 {renderLessonList(aspnetLessons)}
               </section>
             )}
@@ -648,9 +656,11 @@ export default function App() {
         )}
       </main>
 
-      {/* Clean Minimal Footer ONLY */}
+      {/* Clean Minimal Footer */}
       <footer className="site-footer">
         <div className="container footer-inner">
+          <span className="footer-dua">دعواتكم 🤍</span>
+          <span className="footer-sep" aria-hidden="true">•</span>
           <p dir="ltr">
             © 2026 • Developed by{' '}
             <a

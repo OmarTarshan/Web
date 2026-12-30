@@ -2283,6 +2283,43 @@ body {
   padding: 24px 16px;
 }
 
+/* Credit / Thank-You Card (ASP.NET) */
+.credit-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--aspnet-soft);
+  border: 2px solid var(--aspnet);
+  border-radius: 13px;
+  box-shadow: var(--shadow-sm);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+
+.credit-badge {
+  background: var(--aspnet);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .credit-badge {
+  color: #0f172a;
+}
+
+.credit-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  flex: 1;
+  min-width: 220px;
+}
+
 /* Minimal Footer */
 .site-footer {
   background: var(--surface);
@@ -2292,10 +2329,24 @@ body {
 }
 
 .footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
   text-align: center;
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--text-muted);
+}
+
+.footer-dua {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.footer-sep {
+  opacity: 0.5;
 }
 
 .site-footer a {
