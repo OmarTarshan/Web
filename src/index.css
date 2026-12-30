@@ -2283,48 +2283,83 @@ body {
   padding: 24px 16px;
 }
 
-/* Credit / Thank-You Card (ASP.NET) */
+/* Sharp Engineering Credit Card (ASP.NET — Eng. Mahmoud Al Ojaly) */
 .credit-card {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  background: var(--aspnet-soft);
-  border: 2px solid var(--aspnet);
+  align-items: stretch;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 2px solid #0f172a;
   border-radius: 13px;
-  box-shadow: var(--shadow-sm);
-  padding: 14px 18px;
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
   margin-bottom: 18px;
 }
 
-.credit-badge {
-  background: var(--aspnet);
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 800;
-  padding: 4px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
+[data-theme="dark"] .credit-card {
+  background: #162033;
+  border-color: #38bdf8;
 }
 
-[data-theme="dark"] .credit-badge {
-  color: #0f172a;
+.credit-accent-bar {
+  width: 7px;
+  background: linear-gradient(180deg, #10b981 0%, #3b82f6 100%);
+  flex-shrink: 0;
+}
+
+.credit-content {
+  padding: 15px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.credit-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.credit-badge {
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1.5px solid #10b981;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+}
+
+.credit-en-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #7dd3fc;
 }
 
 .credit-text {
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  color: var(--text);
+  color: #e2e8f0;
+  line-height: 1.65;
   margin: 0;
-  flex: 1;
-  min-width: 220px;
 }
 
-/* Minimal Footer */
+.credit-text strong {
+  color: #ffffff;
+  font-weight: 900;
+}
+
+/* Clear Bold Footer */
 .site-footer {
   background: var(--surface);
   border-top: 2px solid var(--border-color);
-  padding: 16px 0;
+  padding: 22px 0;
   margin-top: auto;
 }
 
@@ -2332,30 +2367,38 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 14px;
   flex-wrap: wrap;
   text-align: center;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text-muted);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
 }
 
 .footer-dua {
+  font-size: 1.14rem;
+  font-weight: 900;
   color: var(--text);
-  font-weight: 800;
 }
 
 .footer-sep {
-  opacity: 0.5;
+  opacity: 0.45;
+  font-size: 1.1rem;
+}
+
+.site-footer p {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--text);
 }
 
 .site-footer a {
   color: var(--text);
-  font-weight: 800;
+  font-weight: 900;
   text-decoration: underline;
   text-decoration-color: var(--html);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 5px;
 }
 
 .site-footer a:hover {

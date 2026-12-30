@@ -246,7 +246,7 @@ export default function App() {
               IT 201
             </span>
             <span className="brand-title" dir="ltr">
-              Web Dev Revision
+              Web Revision
             </span>
           </button>
 
@@ -377,10 +377,10 @@ export default function App() {
                 IT 201 &bull; HTML5 &bull; CSS3 &bull; ASP.NET WEB FORMS
               </div>
               <h1>
-                مراجعة تطوير الويب — <bdi dir="ltr">HTML</bdi> و<bdi dir="ltr">CSS</bdi> و<bdi dir="ltr">ASP.NET</bdi>
+                مراجعة الويب — <bdi dir="ltr">HTML</bdi> و<bdi dir="ltr">CSS</bdi> و<bdi dir="ltr">ASP.NET</bdi>
               </h1>
               <p>
-                منصة مراجعة تفاعلية شاملة لمنهج <bdi dir="ltr">IT 201</bdi>: ملخصات واضحة لكل محاور الكتاب المرجعي وقائمة فيديوهات <bdi dir="ltr">ASP.NET</bdi> العشرة، مع محرر كود <bdi dir="ltr">HTML + CSS</bdi> مباشر بتصحيح ذكي، بطاقات ثلاثية الأبعاد، وامتحانات شاملة.
+                مراجعة شاملة لمنهج الويب <bdi dir="ltr">IT 201</bdi>: ملخصات واضحة لكل محاور الكتاب وقائمة فيديوهات <bdi dir="ltr">ASP.NET</bdi> العشرة، مع محرر كود <bdi dir="ltr">HTML + CSS</bdi> مباشر بتصحيح ذكي، بطاقات ثلاثية الأبعاد، وامتحانات شاملة.
               </p>
             </div>
           </section>
@@ -563,10 +563,16 @@ export default function App() {
                 </div>
 
                 <div className="credit-card">
-                  <div className="credit-badge">شكر وتقدير 🤍</div>
-                  <p className="credit-text">
-                    جزيل الشكر والتقدير لـ <strong>م. محمود الأوچلي (<bdi dir="ltr">Eng. Mahmoud El-Ogly</bdi>)</strong> على مجهوده الرائع في إعداد وشرح سلسلة فيديوهات <bdi dir="ltr">ASP.NET Web Forms</bdi> وتبسيطها للطلاب.
-                  </p>
+                  <div className="credit-accent-bar" aria-hidden="true" />
+                  <div className="credit-content">
+                    <div className="credit-header-row">
+                      <span className="credit-badge" dir="ltr">ASP.NET SERIES CREDIT</span>
+                      <span className="credit-en-name" dir="ltr">Eng. Mahmoud Al Ojaly</span>
+                    </div>
+                    <p className="credit-text">
+                      شكر وتقدير لـ <strong>الباشمهندس محمود الأوچلي</strong> على مجهوده في إعداد وشرح سلسلة فيديوهات <bdi dir="ltr">ASP.NET Web Forms</bdi> وتبسيطها للطلاب.
+                    </p>
+                  </div>
                 </div>
 
                 {renderLessonList(aspnetLessons)}
