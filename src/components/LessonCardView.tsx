@@ -60,11 +60,12 @@ function CodeBlock({ block }: { block: CodeBlockData }) {
 
 function VisualDemoPreview({ demo }: { demo: LiveDemoData }) {
   const doc = `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8" />
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; margin: 10px; background: #ffffff; color: #0f172a; }
+  * { box-sizing: border-box; }
+  html, body { direction: ltr; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; margin: 0; padding: 12px 14px; background: #ffffff; color: #0f172a; line-height: 1.5; }
   ${demo.css || ''}
 </style>
 </head>
@@ -74,12 +75,17 @@ function VisualDemoPreview({ demo }: { demo: LiveDemoData }) {
   return (
     <div className="lesson-demo-box">
       <div className="lesson-demo-head">
-        <span className="demo-badge">معاينة الناتج الفعلي (Live Output)</span>
+        <div className="demo-dots" aria-hidden="true">
+          <span className="demo-dot d-red" />
+          <span className="demo-dot d-amber" />
+          <span className="demo-dot d-green" />
+        </div>
+        <span className="demo-badge">المعاينة — النتيجة المباشرة (Live Output)</span>
       </div>
       <iframe
         title="Visual Example Output"
         className="lesson-demo-iframe"
-        style={{ height: `${demo.height || 130}px` }}
+        style={{ height: `${demo.height || 140}px` }}
         sandbox="allow-scripts"
         srcDoc={doc}
       />

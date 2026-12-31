@@ -1053,11 +1053,31 @@ body {
 .lesson-demo-head {
   background: var(--surface-alt);
   border-bottom: 1.5px solid var(--border-color);
-  padding: 6px 12px;
+  padding: 7px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
+
+.demo-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  direction: ltr;
+}
+
+.demo-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(15, 23, 42, 0.25);
+}
+
+.demo-dot.d-red { background: #ef4444; }
+.demo-dot.d-amber { background: #f59e0b; }
+.demo-dot.d-green { background: #22c55e; }
 
 .demo-badge {
   font-size: 0.76rem;

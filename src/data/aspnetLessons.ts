@@ -11,21 +11,21 @@ export const aspnetLessons: LessonCard[] = [
     title: 'مقدمة تطبيقات الويب و ASP.NET (RIA, IIS & CLR)',
     subtitle: 'Web Applications vs Desktop, Static vs Dynamic, HTTP, IIS & ISAPI Filter',
     summary:
-      'لماذا تحولت المؤسسات من تطبيقات سطح المكتب (`Desktop Applications`) إلى تطبيقات الويب (`Web Applications`)؟ لأن تطبيقات سطح المكتب تتطلب تثبيتاً وصيانة على كل جهاز وفي كل فرع، بينما تطبيق الويب يكون مركزياً على خادم (`Server`) واحد.',
+      'ليه الشركات سابت برامج سطح المكتب (Desktop) واتجهت لتطبيقات الويب؟ لأن برنامج الـ Desktop محتاج يتثبت ويتحدث على كل جهاز لوحده، أما تطبيق الويب فبيكون متثبت مرة واحدة على سيرفر والكل بيفتحه من المتصفح.',
     keyPoints: [
-      'مفهوم `RIA` (`Rich Internet Applications`) والسحابة (`Cloud Computing`): تشغيل البرامج والموارد على السيرفر بدون تثبيت محلي على جهاز المستخدم (مثل `Office Apps` و`SharePoint` و`Chrome OS`).',
-      'أشهر مزوّدي تقنيات الويب: `Microsoft` (`ASP.NET` — مغلق المصدر وبترخيص لكن بدعم قوي وتطوير سريع)، `Zend` (`PHP` — مفتوح المصدر ومجاني)، `Oracle/Java` (`JSP`, `JSF`, `Servlets`). الأمان يعتمد أولاً على **خبرة المبرمج** وليس التقنية وحدها.',
-      'تطور `ASP` (`Active Server Page`): الجيل القديم `ASP Classic` بامتداد `.asp` ← الجيل الحديث `ASP.NET` بامتداد `.aspx` فوق `.NET Framework`.',
-      'المواقع الثابتة (`Static Websites` بامتداد `.html`/`.htm`) للعرض فقط دون تفاعل، أما المواقع الديناميكية (`Dynamic Websites`) فتتيح تفاعل المستخدم وتعديل البيانات.',
-      'آلية تنفيذ صفحة `.aspx`: المتصفح لا يفهم إلا `HTML`/`CSS`/`JavaScript`. عند طلب صفحة `.aspx` عبر بروتوكول `HTTP`، يستقبلها منسّق الطلبات `IIS` (`Internet Information Services`)، ويقوم مكون `ISAPI Filter` بالتواصل مع `CLR` (`Common Language Runtime`) لتنفيذ كود السيرفر وتحويله إلى **`HTML` نقي** يُرسل للمتصفح.'
+      'فكرة RIA وCloud Computing ببساطة إن البرامج والملفات شغالة على السيرفر وتفتحها بالإنترنت من غير ما تثبت حاجة على جهازك (زي Office Apps وSharePoint).',
+      'أشهر تقنيات الويب: ASP.NET من Microsoft (تطوير سريع ودعم قوي)، وPHP من Zend (مفتوحة المصدر ومجانية)، وJSP/Servlets من Java. والأمان بيعتمد في الأساس على شطارة المبرمج مش اللغة لوحدها.',
+      'تطور التقنية: الجيل القديم كان ASP Classic بامتداد `.asp`، والجيل الحديث هو ASP.NET بامتداد `.aspx` فوق .NET Framework.',
+      'الموقع الثابت (Static Website بامتداد `.html`) للعرض بس ومفيش فيه تفاعل، أما الموقع الديناميكي (Dynamic Website) فبيتفاعل مع المستخدم ويسجل ويعدل بيانات.',
+      'إزاي المتصفح بيعرض صفحة `.aspx` مع إنه ما بيفهمش C#؟ لما تطلب الصفحة بـ HTTP، خادم الويب IIS بيستقبل الطلب، وISAPI Filter بيسلّمها لـ CLR عشان ينفذ كود C# على السيرفر ويحوّل الناتج لـ **HTML صافي** يبعته للمتصفح.'
     ],
     table: {
-      headers: ['المكون / المصطلح', 'الوظيفة داخل دورة حياة ASP.NET'],
+      headers: ['المكوّن / المصطلح', 'دوره ببساطة في ASP.NET'],
       rows: [
-        ['`HTTP`', 'بروتوكول نقل الطلبات (`Request`) والردود (`Response`) بين المتصفح والسيرفر'],
-        ['`IIS`', 'خادم الويب المنسّق الذي يستقبل الطلبات ويحدد التطبيق المسؤول ويرسل الرد'],
-        ['`ISAPI Filter`', 'مكون داخل `IIS` يمرر صفحات `.aspx` إلى بيئة `.NET` للتنفيذ'],
-        ['`CLR`', 'المحرك الذي ينفذ كود `C#` / `ASP.NET` على السيرفر ويولّد مخرجات `HTML` فقط']
+        ['HTTP', 'اللغة اللي المتصفح والسيرفر بيتبادلوا بيها الطلب (Request) والرد (Response)'],
+        ['IIS', 'خادم الويب اللي بيستقبل الطلبات من المستخدمين ويوجهها للتطبيق الصح'],
+        ['ISAPI Filter', 'الوسيط جوه IIS اللي بياخد ملفات `.aspx` ويمررها لبيئة .NET'],
+        ['CLR', 'المحرك اللي بيشغّل كود C# على السيرفر ويطلع للمتصفح HTML بس']
       ]
     },
     hasLocalSummary: true,
@@ -35,7 +35,7 @@ export const aspnetLessons: LessonCard[] = [
       url: './asp-files/lec0-intro-aspnet.pdf'
     },
     examTip:
-      'سؤال كلاسيكي في الامتحان: كيف يعرض المتصفح صفحة `.aspx` رغم أنه لا يفهم `C#`؟ الإجابة: يقوم `IIS` عبر `ISAPI Filter` و`CLR` بتنفيذها على السيرفر وتحويلها إلى `HTML` خالص قبل إرسالها للمتصفح.'
+      'سؤال كلاسيكي في الامتحان: إزاي المتصفح بيعرض صفحة `.aspx` وهو مش بيفهم C#؟ الإجابة: IIS مع ISAPI Filter وCLR بينفذوها على السيرفر ويبعتوا للمتصفح HTML نقي.'
   },
   {
     id: 'asp-vid-01',
@@ -54,13 +54,13 @@ export const aspnetLessons: LessonCard[] = [
     title: 'إنشاء أول مشروع Web Forms ومفاهيم Web Location و Code-Behind',
     subtitle: 'File System vs HTTP vs FTP, IP/Port/DNS, Spaghetti Code vs Code-Behind',
     summary:
-      'يشرح الفيديو خطوات إنشاء أول مشروع `ASP.NET Empty Website` في `Visual Studio`، والفرق بين مواقع الاستضافة الثلاثة (`File System`, `HTTP`, `FTP`)، وبنية ملفات الـ `Web Form`.',
+      'في الفيديو ده بنعمل أول مشروع ASP.NET Empty Website جوه Visual Studio، وبنفهم الفرق بين طرق حفظ المشروع (File System وHTTP وFTP)، وإزاي ASP.NET بتفصل التصميم عن كود C#.',
     keyPoints: [
-      'يمكن كتابة صفحات داخل نفس الموقع بلغات مختلفة (`C#` في صفحة و`VB.NET` في صفحة أخرى) لأن الناتج النهائي كله يتحول إلى `HTML`.',
-      'خيارات `Web Location` الثلاثة: `HTTP` (يتطلب تثبيت وتهيئة `IIS` ومنفذه الافتراضي `Port 80`)، `File System` (ينشئ سيرفر محلي للتجربة على عنوان `127.0.0.1` ومنفذ عشوائي ثابت لكل مشروع بدون الحاجة لـ `IIS`)، و`FTP` (`File Transfer Protocol` لنقل الملفات فقط بدون تشغيلها).',
-      'السيرفرات تتعامل بالأرقام (`IP Address`) وليس الأسماء؛ ويقوم `DNS` بترجمة اسم الموقع إلى `IP Address`. العنوان المحلي الافتراضي للجهاز هو `127.0.0.1`.',
-      'مقارنة `Spaghetti Code` (خلط `C#` مع `HTML` في ملف واحد وصعوبة صيانته) مقابل **`Code-Behind`**: فصل التصميم في `Default.aspx` (يحتوي `HTML`, `CSS`, `JS`, ووسوم `ASP`) وفصل المنطق البرمجي في `Default.aspx.cs` (كود `C#`).',
-      'كل صفحة `Web Form` يجب أن تحتوي على `<form id="form1" runat="server">...</form>` كحاوية لعمل عناصر `ASP.NET` بشكل صحيح.'
+      'ينفع في نفس الموقع تكتب صفحة بـ C# وصفحة تانية بـ VB.NET، لأن في الآخر كله بيتحول لـ HTML قدام المتصفح.',
+      'أماكن حفظ المشروع (Web Location): `File System` بيعملك سيرفر محلي للتجربة على `127.0.0.1` بـ Port عشوائي من غير وجع دماغ، و`HTTP` بيحتاج IIS على `Port 80`، أما `FTP` فلنقل الملفات بس.',
+      'الإنترنت بيتعامل بالأرقام (IP Address) مش بالأسماء، والـ DNS هو اللي بيترجم اسم الموقع لـ IP (وعنوان جهازك المحلي دايماً `127.0.0.1`).',
+      'زمان كان في Spaghetti Code (كود C# ملخبط مع HTML في ملف واحد)، لكن ASP.NET بتشتغل بـ **Code-Behind**: التصميم في `Default.aspx` وكود C# منفصل ونضيف في `Default.aspx.cs`.',
+      'أي صفحة Web Form لازم يكون فيها `<form id="form1" runat="server">` عشان أدوات ASP.NET تشتغل وتقدر تتكلم مع السيرفر.'
     ],
     codeExample: {
       lang: 'html',
@@ -87,12 +87,12 @@ export const aspnetLessons: LessonCard[] = [
     title: 'مفهوم PostBack وحدث Page_Load وخاصية IsPostBack',
     subtitle: 'Request + Response Cycle, Drag & Drop Toolbox & IsPostBack',
     summary:
-      'مفهوم **`PostBack`** هو حجر الأساس في `ASP.NET Web Forms`: يعني إرسال طلب (`Request` = `Post`) من العميل للسيرفر وعودة رد (`Response` = `Back`)، أي `PostBack = Request + Response`.',
+      'أهم فكرة في Web Forms هي **PostBack**: ببساطة لما المستخدم يضغط على زرار، الصفحة بتبعت طلب للسيرفر (Post) والسيرفر يرد عليها تاني (Back). يعني `PostBack = Request + Response`.',
     keyPoints: [
-      'على غرار `Windows Forms`، يمكن سحب العناصر (`Drag & Drop`) من `Toolbox` مثل `Button`, `Label`, `TextBox` وتعديل خصائصها (`ID`, `Text`) من نافذة `Properties`.',
-      'حدث `Page_Load` داخل ملف `.aspx.cs` يعمل **في كل مرة** يتم فيها تحميل أو إعادة تحميل الصفحة (يشبه `Form_Load` في `WinForms`).',
-      'عند فتح الصفحة لأول مرة لا يوجد `PostBack`؛ لكن عند ضغط المستخدم على زر (`Button`) أو تفاعل يرسل الصفحة للسيرفر يحدث `PostBack` تلقائياً.',
-      'خاصية **`IsPostBack`** تعيد `false` عند أول تحميل للصفحة، وتعيد `true` إذا تم تحميل الصفحة نتيجة `PostBack` (مفيدة لمنع إعادة تهيئة البيانات في كل ضغطة زر).'
+      'زي Windows Forms بالضبط، بتسحب الأدوات (Drag & Drop) من Toolbox زي Button وLabel وTextBox وتعدل خصائصها من نافذة Properties.',
+      'حدث `Page_Load` في ملف `.aspx.cs` بيتنفذ **كل مرة** الصفحة تفتح أو تتحدث (زي `Form_Load` في WinForms).',
+      'أول مرة تفتح فيها الصفحة مفيش PostBack، لكن أول ما تضغط على زرار يبعت الصفحة للسيرفر بيحصل PostBack.',
+      'خاصية **`IsPostBack`** بتقولك هل الصفحة فتحت لأول مرة (`false`) ولا راجعة من ضغطة زرار (`true`) — عشان ما نعيدش تحميل البيانات الأولية كل مرة المستخدم يضغط فيها زرار.'
     ],
     codeExample: {
       lang: 'csharp',
@@ -112,7 +112,7 @@ export const aspnetLessons: LessonCard[] = [
 }`
     },
     examTip:
-      'تذكّر المعادلة الذهبية: `PostBack = Request (Post) + Response (Back)`، واستخدم `if (!IsPostBack)` للتهيئة التي يجب ألا تتكرر مع كل ضغطة زر.'
+      'احفظ المعادلة دي: `PostBack = Request (Post) + Response (Back)`، وبنستخدم `if (!IsPostBack)` عشان كود التهيئة يشتغل مرة واحدة بس أول ما الصفحة تفتح.'
   },
   {
     id: 'asp-vid-03',
@@ -125,14 +125,14 @@ export const aspnetLessons: LessonCard[] = [
     title: 'التحكم في مواضع العناصر وترتيبها (Controls Positioning)',
     subtitle: 'Flow Layout vs Positioning & Organizing Controls with Tables/CSS',
     summary:
-      'على عكس `Windows Forms` حيث تضع العنصر في أي إحداثيات `(X, Y)` بحرية، تعتمد صفحات الويب في `ASP.NET Web Forms` على تدفق مستند `HTML` (`Flow Layout`) مما يتطلب تنظيم العناصر باستخدام جداول `HTML` أو حاويات `<div>` و`CSS`.',
+      'على عكس Windows Forms اللي بتحط فيها الزرار في أي حتة بالماوس، صفحات الويب بترص العناصر ورا بعض بالترتيب (Flow Layout)، عشان كده بنرتبها جوه جدول `<table>` أو `<div>` بـ CSS.',
     keyPoints: [
-      'بشكل افتراضي، تتراص أدوات `ASP.NET` في الصفحة بترتيب التدفق الطبيعي (`Flow Layout`) من الأعلى للأسفل ومن اليسار لليمين.',
-      'تفعيل السحب الحر (`Absolute Positioning` عبر `position: absolute`) في `Visual Studio` قد يسبب تداخل العناصر وتشوه التصميم عند تغيير حجم الشاشة أو المتصفح.',
-      'الطريقة العملية والأكثر استقراراً لتنظيم النماذج في `Web Forms` هي وضع `Label` و`TextBox` وأدوات التحقق داخل خلايا جدول `<table>` أو حاويات `<div>` منسقة بـ `CSS`.',
-      'يمكن تبديل وضع التصميم بين `Design` و`Split` و`Source` في `Visual Studio` لضبط موضع كل أداة بدقة.'
+      'طبيعة الويب (Flow Layout) إن العناصر تترص ورا بعض من فوق لتحت ومن الشمال لليمين.',
+      'لو شغّلت السحب الحر (`position: absolute`) العناصر ممكن تدخل في بعض وتبوظ لما حجم الشاشة يتغير.',
+      'الحل العملي والآمن لترتيب النماذج (Label جنب TextBox) هو استخدام خلايا جدول `<table>` أو حاويات `<div>` منسقة بـ CSS.',
+      'جوه Visual Studio تقدر تبدّل بين Design وSplit وSource عشان تشوف الكود والشكل مع بعض وتضبط أماكن الأدوات بسهولة.'
     ],
-    note: 'هذا الفيديو عملي بالكامل داخل `Visual Studio` ولا يوجد له ملف `PDF` منفصل؛ يُنصح بمشاهدته مباشرة عبر زر اليوتيوب أدناه.'
+    note: 'الفيديو ده عملي بالكامل جوه Visual Studio ومفيش ليه ملف PDF منفصل؛ شغّله من زر عرض الفيديو فوق.'
   },
   {
     id: 'asp-vid-04',
@@ -151,13 +151,13 @@ export const aspnetLessons: LessonCard[] = [
     title: 'توحيد تصميم الموقع: Master Page و ContentPlaceHolder',
     subtitle: 'Site Branding, SRS & Draft, .master Directive & ContentPlaceHolder',
     summary:
-      'يشرح الفرق بين دور المصمم (`Web Designer` يجهز `HTML/CSS/Images` بعد استلام ملف `SRS` واعتماد الـ `Draft`) ودور المبرمج (`Web Developer`)، وكيف تحل **`Master Page`** مشكلة تكرار الهيدر والفوتر والقائمة في كل صفحات الموقع.',
+      'بدل ما تكرر الهيدر والقائمة والفوتر في 50 صفحة وتتعب لو عايز تعدّل لينك واحد، بتعمل **Master Page** واحدة فيها الأجزاء الثابتة، وتحط جواها **ContentPlaceHolder** للمكان المتغير اللي كل صفحة بتكتب فيه محتواها.',
     keyPoints: [
-      'ملف **`SRS`** (`Software Requirements Specification`) يوثق كل متطلبات الموقع للمصمم، ثم يقدم المصمم مسودة (`Draft`) لتأكيد الفهم قبل التصميم النهائي.',
-      'صفحة **`Master Page`** امتدادها `.master` (ومعها `.master.cs`) وتعمل كقالب أب (`Parent Layout`) يضم الأجزاء الثابتة (`Header`, `Footer`, `Menu`) فترثها كل الصفحات؛ وأي تعديل فيها ينعكس فوراً على الموقع بالكامل.',
-      'الأداة **`ContentPlaceHolder`** تحدد المنطقة المتغيرة داخل الـ `Master Page` التي يُسمح للصفحات الأبناء (`Web Forms`) بكتابة محتواها الخاص بداخلها فقط.',
-      'توجيه الصفحة `@Master`: يتضمن `Language="C#"`، و`AutoEventWireup="true"` (ربط الأحداث تلقائياً مثل `Page_Load`)، و`CodeBehind`، و`Inherits` (ربط التصميم بكلاس `C#`).',
-      'عند إنشاء `Web Form` جديدة مع تفعيل `Select Master Page`، لا تحتوي الصفحة على وسوم `<html>` أو `<form>` لأنها ترثها وتكتب فقط داخل `<asp:Content>`.'
+      'قبل البرمجة: بنجهز ملف SRS فيه كل متطلبات الموقع، والمصمم (Web Designer) بيعمل مسودة (Draft) وبعد الموافقة بيسلّم ملفات HTML/CSS للمبرمج (Web Developer).',
+      'ملف **Master Page** امتداده `.master` وبيشتغل كقالب أب (Parent Layout) فيه الحاجات الثابتة (Header وMenu وFooter)؛ أي تعديل فيه بيتطبق فوراً على كل الصفحات.',
+      'أداة **ContentPlaceHolder** هي "الشباك الفاضي" جوه الـ Master Page اللي بنسمح لصفحات الموقع التانية تكتب محتواها المختلف جواه بس.',
+      'في سطر `@Master` فوق: `Language="C#"` بيحدد اللغة، و`AutoEventWireup="true"` بيربط الأحداث زي `Page_Load` تلقائياً، و`CodeBehind`/`Inherits` بيربطوا الصفحة بملف الـ C#.',
+      'لما تعمل Web Form جديدة وتختار Select Master Page، مش بيكون فيها `<html>` ولا `<form>` لأنها بتاخدهم جاهزين من الـ Master Page وبتكتب بس جوه `<asp:Content>`.'
     ],
     codeExample: {
       lang: 'html',
@@ -187,12 +187,12 @@ export const aspnetLessons: LessonCard[] = [
     title: 'ربط صفحة Web Form موجودة مسبقاً بـ Master Page',
     subtitle: 'Attaching a Master Page to an Existing Standalone Web Form',
     summary:
-      'ماذا لو أنشأت صفحة `Web Form` عادية بدون `Master Page` ثم أردت لاحقاً جعلها ترث من `Master Page`؟ يشرح الفيديو الخطوات الدقيقة لتحويلها بدون أخطاء.',
+      'لو عملت صفحة Web Form عادية لوحدها، وبعدين قررت تربطها بـ Master Page من غير ما تمسحها وتعملها من الأول — الموضوع 3 خطوات بس وبدون أي أخطاء.',
     keyPoints: [
-      'أولاً: نضيف الخاصية `MasterPageFile="~/Site1.Master"` داخل توجيه `@Page` في أعلى ملف `.aspx`.',
-      'ثانياً: نحذف الهيكل الكامل المكرر (`<!DOCTYPE>`, `<html>`, `<head>`, `<body>`, `<form runat="server">`) لأن كل ذلك موجود بالفعل في الـ `Master Page`.',
-      'ثالثاً: نضع محتوى الصفحة الفعلي داخل وسم `<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">...</asp:Content>` بحيث يطابق `ContentPlaceHolderID` اسم الـ `ContentPlaceHolder` في الـ `Master Page`.',
-      'أي محتوى يُكتب خارج `<asp:Content>` في صفحة محتوى (`Content Page`) يسبب خطأ ترجمة فوري في `ASP.NET`.'
+      'الخطوة 1: في سطر `@Page` فوق، أضف `MasterPageFile="~/Site1.Master"`.',
+      'الخطوة 2: امسح الوسوم المكررة (`<!DOCTYPE>`, `<html>`, `<head>`, `<body>`, `<form runat="server">`) لأن الـ Master Page فيها الكلام ده بالفعل.',
+      'الخطوة 3: حط محتوى صفحتك جوه `<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">...</asp:Content>` واتأكد إن `ContentPlaceHolderID` مطابق بالضبط للاسم الموجود في الـ Master Page.',
+      'خلي بالك: أي كلام تكتبه بره `<asp:Content>` في صفحة تابعة لـ Master Page هيطلعلك Error فوراً.'
     ],
     codeExample: {
       lang: 'html',
@@ -205,7 +205,7 @@ export const aspnetLessons: LessonCard[] = [
   <p>This content is injected inside the Master Page!</p>
 </asp:Content>`
     },
-    note: 'هذا الفيديو تطبيقي بدون `PDF` منفصل؛ تأكد من مطابقة قيمة `ContentPlaceHolderID` بدقة مع المعرّف داخل `.master`.'
+    note: 'فيديو تطبيقي قصير بدون PDF منفصل؛ أهم حاجة تطابق اسم `ContentPlaceHolderID` بدقة.'
   },
   {
     id: 'asp-vid-06',
@@ -224,15 +224,15 @@ export const aspnetLessons: LessonCard[] = [
     title: 'صفحات الماستر المتداخلة (Nested Master Pages)',
     subtitle: 'Multi-Level Layout Inheritance Hierarchy',
     summary:
-      'مفهوم **`Nested Master Page`** يعني أن ترث `Master Page` فرعية من `Master Page` رئيسية، ثم ترث صفحات `Web Forms` من الماستر الفرعية — لإدارة التصميم على مستويين (عام للموقع وخاص بكل قسم).',
+      'فكرة **Nested Master Page** ببساطة هي "ماستر جوه ماستر": بيكون عندك Master Page رئيسية لتصميم الموقع كله، وجواها Master Page فرعية لكل قسم ليه تصميمه الخاص، والصفحات العادية بتورّث من الماستر الفرعية.',
     keyPoints: [
-      'المثال الشهير من الشرح: موقع أخبار كرة قدم يضم 5 دوريات (إنجليزي، ألماني، إسباني، إيطالي، برتغالي). كل الموقع يشترك في هيدر وفوتر وقائمة رئيسية (`Main Master Page`).',
-      'داخل كل دوري توجد عناصر ثابتة تخص ذلك الدوري فقط (مثل جدول الترتيب أو الفريق المتصدر)، فننشئ `Child Master Page` لكل دوري ترث من `Main Master Page`.',
-      'كل `Child Master Page` تملأ `ContentPlaceHolder` الخاص بالماستر الرئيسي وتُعرّف `ContentPlaceHolder` جديداً لصفحات الدوري التابعة لها.',
-      'سلسلة الوراثة: **`Main Master Page` (التصميم العام)** ← **`Nested Master Page` (تصميم القسم)** ← **`Web Form` (محتوى الصفحة)**.'
+      'المثال الأشهر: موقع أخبار كورة فيه 5 دوريات (إنجليزي، إسباني، إيطالي...). الموقع كله ليه نفس الهيدر والفوتر (`Main Master Page`).',
+      'لكن جوه الدوري الإنجليزي مثلاً عايزين قائمة جانبية بترتيب الدوري الإنجليزي تثبت في كل صفحاته — فبنعمل `Child Master Page` للدوري الإنجليزي بتورّث من الرئيسية.',
+      'الماستر الفرعية بتملى `ContentPlaceHolder` بتاع الرئيسية، وبتفتح جواها `ContentPlaceHolder` جديد لصفحات الأخبار والمباريات بتاعة الدوري ده.',
+      'احفظ السلسلة بالترتيب: **Main Master Page (الموقع كله)** ← **Nested Master Page (القسم)** ← **Web Form (الصفحة)**.'
     ],
     examTip:
-      'في الامتحان قد يُطلب رسم أو شرح سلسلة الوراثة في `Nested Master Page`: تذكّر دائماً المستويات الثلاثة وكيف يمرر كل مستوى منطقة التعديل عبر `ContentPlaceHolder`.'
+      'في الامتحان لو سألك عن سلسلة الوراثة في Nested Master Page: اذكر المستويات التلاتة بالترتيب ووضّح إن كل مستوى بيمرر مكان المحتوى بـ `ContentPlaceHolder`.'
   },
   {
     id: 'asp-vid-07',
@@ -245,14 +245,14 @@ export const aspnetLessons: LessonCard[] = [
     title: 'تحويل تصميم HTML/CSS جاهز إلى ASP.NET Master Page',
     subtitle: 'Integrating External HTML Templates & Assets into Web Forms',
     summary:
-      'يشرح الخطوات العملية لتحويل قالب `HTML`/`CSS`/صور جاهز مستلم من مصمم إلى `Master Page` فعّالة داخل مشروع `ASP.NET Web Forms`.',
+      'لو استلمت قالب HTML/CSS جاهز من مصمم وعايز تشغّله جوه مشروع ASP.NET، بتحوله لـ Master Page في دقائق عشان تبني فوقه كل صفحاتك بنفس التصميم.',
     keyPoints: [
-      'نسخ مجلدات التصميم (`css`, `images`, `js`, `fonts`) إلى داخل مشروع `ASP.NET` في `Visual Studio`.',
-      'نسخ كود صفحة التصميم `index.html` إلى ملف `Site.master` مع الإبقاء على توجيه `@Master` في السطر الأول ووجود `<form id="form1" runat="server">`.',
-      'استبدال الجزء المتغير (محتوى وسط الصفحة) بأداة `<asp:ContentPlaceHolder ID="MainContent" runat="server" />` مع إبقاء الهيدر والقائمة والفوتر ثابتين.',
-      'ضبط روابط ملفات `CSS` والصور باستخدام المسار النسبي للجذر (`~/css/style.css` أو `ResolveUrl`) لضمان عملها من أي مجلد فرعي في المشروع.'
+      'انسخ مجلدات التصميم (`css`, `images`, `js`, `fonts`) وحطها جوه مشروعك في Visual Studio.',
+      'انسخ كود `index.html` في ملف `Site.master`، وسيب سطر `@Master` فوق وتأكد إن المحتوى جوه `<form id="form1" runat="server">`.',
+      'امسح الجزء اللي في النص (المحتوى اللي هيتغير من صفحة للتانية) وحط مكانه `<asp:ContentPlaceHolder ID="MainContent" runat="server" />` وسيب الهيدر والفوتر زي ما هما.',
+      'عدّل مسارات الـ CSS والصور عشان تبدأ بـ `~/` (زي `~/css/style.css`) عشان تشتغل صح من أي مجلد جوه المشروع.'
     ],
-    note: 'فيديو تطبيقي مهم جداً للمشروع العملي (لا يوجد له `PDF` منفصل)؛ شاهده لترى دمج القالب خطوة بخطوة.'
+    note: 'فيديو عملي مهم جداً للمشروع (بدون PDF منفصل)؛ شغّله وشوف خطوات دمج القالب عملياً.'
   },
   {
     id: 'asp-vid-08',
@@ -271,12 +271,12 @@ export const aspnetLessons: LessonCard[] = [
     title: 'أدوات ASP.NET وبناء جدول HTML ديناميكياً بكود C#',
     subtitle: 'Client vs Server Controls & System.Web.UI.HtmlControls (HtmlTable)',
     summary:
-      'تنقسم الأدوات في `ASP.NET` إلى أدوات عميل (`Client-Side HTML Controls`) وأدوات خادم (`Server-Side Controls`: وتشمل `Web Controls` و`HTML Server Controls`). نتعلم هنا بناء جدول `HTML` كامل من الصفر باستخدام كود `C#` في `Page_Load`.',
+      'بدل ما تكتب جدول HTML بإيدك، تقدر تبنيه بالكامل بكود C# وقت التشغيل (مثلاً عشان تعرض بيانات جاية من قاعدة بيانات) باستخدام مكتبة `HtmlControls` في `Page_Load`.',
     keyPoints: [
-      'مكتبة أدوات `HTML` على الخادم هي **`using System.Web.UI.HtmlControls;`** وتضم كلاسات تقابل كل وسم `HTML`: مثل `HtmlTable` (`<table>`)، `HtmlTableRow` (`<tr>`)، `HtmlTableCell` (`<td>`/`<th>`)، `HtmlAnchor` (`<a>`)، `HtmlImage` (`<img>`)، `HtmlGenericControl` (`<div>`, `<span>`, `<body>`).',
-      'خصائص `HtmlTable` المهمة: `CellPadding` (المسافة داخل الخلية)، `CellSpacing` (المسافة بين الخلايا)، `Border` (سماكة الإطار)، `BorderColor` (لون الإطار)، `BgColor` (لون الخلفية).',
-      'بناء الجدول يتم بحلقتين متداخلتين (`Nested Loops`): حلقة للصفوف (`HtmlTableRow`) وبداخلها حلقة للأعمدة (`HtmlTableCell`) مع تعيين محتوى الخلية بـ `InnerHtml`.',
-      '**أهم سطرين في الامتحان**: `hrow.Controls.Add(hCell);` ← `htable.Controls.Add(hrow);` ← وأخيراً **`this.Controls.Add(htable);`** لإضافة الجدول للصفحة كي يُعرض في المتصفح.'
+      'أول خطوة تكتب فوق: `using System.Web.UI.HtmlControls;` — والمكتبة دي فيها كلاس لكل وسم HTML: `HtmlTable` (`<table>`)، `HtmlTableRow` (`<tr>`)، `HtmlTableCell` (`<td>`)، `HtmlAnchor` (`<a>`)، و`HtmlImage` (`<img>`).',
+      'أهم خصائص `HtmlTable`: `Border` (سماكة الحد)، `BorderColor` (لون الحد)، `CellPadding` (مسافة جوه الخلية)، `CellSpacing` (مسافة بين الخلايا)، و`BgColor` (لون الخلفية).',
+      'بنبني الجدول بـ 2 `for` loop جوه بعض: اللوب الخارجي بيعمل صف (`HtmlTableRow`)، واللوب الداخلي بيعمل الخلايا (`HtmlTableCell`) ويحط فيها النص بـ `InnerHtml`.',
+      '**أهم 3 سطور للربط في الامتحان**: نضيف الخلية للصف (`hrow.Controls.Add(hCell);`) ← نضيف الصف للجدول (`htable.Controls.Add(hrow);`) ← وأخيراً نضيف الجدول للصفحة (**`this.Controls.Add(htable);`**) عشان يظهر في المتصفح!'
     ],
     codeExample: {
       lang: 'csharp',
@@ -309,7 +309,7 @@ protected void Page_Load(object sender, EventArgs e)
 }`
     },
     examTip:
-      'سؤال امتحاني متوقع بقوة: "اكتب كود `C#` لإنشاء جدول `HTML` باستخدام `System.Web.UI.HtmlControls`". لا تنسَ أبداً `using System.Web.UI.HtmlControls;` والسطر الأخير `this.Controls.Add(htable);`!'
+      'سؤال متوقع جداً في الامتحان: "اكتب كود C# لإنشاء جدول HTML". أوعى تنسى `using System.Web.UI.HtmlControls;` والسطر الأخير `this.Controls.Add(htable);`!'
   },
   {
     id: 'asp-vid-09',
@@ -328,26 +328,26 @@ protected void Page_Load(object sender, EventArgs e)
     title: 'أدوات التحقق من البيانات الستة (Validation Controls & ValidationGroup)',
     subtitle: 'The 6 Built-in Validators, Core Properties & Validation Groups',
     summary:
-      'لحماية قاعدة البيانات من الإدخالات الخاطئة، توفر `ASP.NET` **6 أدوات تحقق مدمجة** تعمل على مرحلتين: التأكد من وجود بيانات مطلوبة، ثم التأكد من صحة صيغتها ونطاقها.',
+      'عشان تمنع المستخدم يدخل بيانات فاضية أو غلط قبل ما توصل لقاعدة البيانات، ASP.NET بتديك **6 أدوات تحقق جاهزة** تشتغل أوتوماتيك على جهاز المستخدم أولاً بدون ما ترهق السيرفر.',
     keyPoints: [
-      'الخصائص المشتركة لكل أدوات التحقق: `ControlToValidate` (معرّف الحقل المراد فحصه)، `Text` (النص الظاهر بجانب الحقل)، `ErrorMessage` (رسالة الخطأ الكاملة التي تظهر في `ValidationSummary`).',
-      'لماذا لا يُرسل النموذج للسيرفر عند وجود خطأ؟ لأن أدوات التحقق تولّد كود `JavaScript` يعمل على جهاز العميل (`Client-Side`) أولاً فيمنع الإرسال ويوفر ضغط السيرفر.',
-      'خصائص إضافية مهمة: `CompareValidator` يحتاج `ControlToCompare`؛ `RangeValidator` يحتاج `MinimumValue` و`MaximumValue` و`Type` (`Integer`, `Double`, `Date`, `String`)؛ `RegularExpressionValidator` يحتاج `ValidationExpression`.',
-      '**مشكلة تعدد الأزرار وحلها بـ `ValidationGroup`**: افتراضياً أي زر في الصفحة يُفعّل كل أدوات التحقق في الصفحة. الحل هو إعطاء كل مجموعة (الحقول + أدوات التحقق + الزر الخاص بها) نفس قيمة خاصية `ValidationGroup`.'
+      'كل أدوات التحقق فيها 3 خصائص أساسية: `ControlToValidate` (اسم الحقل اللي بتفحصه)، `Text` (الرسالة القصيرة جنب الحقل)، و`ErrorMessage` (الرسالة الكاملة اللي بتظهر في `ValidationSummary`).',
+      'لما يكون في خطأ الصفحة مش بتتبعت للسيرفر أصلاً، لأن الأداة بتولّد كود JavaScript يفحص البيانات فوراً على جهاز المستخدم (Client-Side) فيوفّر وقت وضغط على السيرفر.',
+      'خصائص مميزة لكل أداة: `CompareValidator` بياخد `ControlToCompare`، و`RangeValidator` بياخد `MinimumValue` و`MaximumValue` و`Type`، و`RegularExpressionValidator` بياخد `ValidationExpression`.',
+      '**حل مشكلة وجود أكتر من زرار في نفس الصفحة**: افتراضياً أي زرار بيضغط عليه المستخدم بيشغّل كل أدوات التحقق في الصفحة كلها! الحل إنك تدي كل مجموعة (الحقول + أدوات التحقق + الزرار بتاعها) نفس اسم الـ **`ValidationGroup`**.'
     ],
     table: {
-      headers: ['أداة التحقق (Validator)', 'الوظيفة والاستخدام'],
+      headers: ['أداة التحقق (Validator)', 'بتعمل إيه ببساطة؟'],
       rows: [
-        ['`RequiredFieldValidator`', 'يجعل الحقل إجبارياً ولا يسمح بتركه فارغاً'],
-        ['`RangeValidator`', 'يتحقق أن القيمة تقع بين حد أدنى وحد أقصى (أرقام، تواريخ، نصوص)'],
-        ['`CompareValidator`', 'يقارن بين حقلين مثل `Password` و`Confirm Password`'],
-        ['`RegularExpressionValidator`', 'يتحقق من مطابقة نمط محدد مثل البريد الإلكتروني أو رقم الهاتف'],
-        ['`CustomValidator`', 'يتيح كتابة شرط تحقق مخصص غير متوفر في الأدوات الخمس السابقة'],
-        ['`ValidationSummary`', 'يعرض ملخصاً مجمعاً لكل أخطاء النموذج في مكان واحد']
+        ['RequiredFieldValidator', 'بتمنع إن المستخدم يسيب الحقل فاضي'],
+        ['RangeValidator', 'بتتأكد إن القيمة بين حد أدنى وحد أقصى (زي السن من 18 لـ 60)'],
+        ['CompareValidator', 'بتقارن حقلين ببعض (زي Password وConfirm Password)'],
+        ['RegularExpressionValidator', 'بتفحص شكل النص (زي صيغة الإيميل أو رقم الموبايل)'],
+        ['CustomValidator', 'بتخليك تكتب شرط تحقق خاص بيك مش موجود في الباقي'],
+        ['ValidationSummary', 'بتجمع كل رسائل الخطأ وتعرضها في صندوق واحد مرتب']
       ]
     },
     examTip:
-      'سؤال متكرر: لديك زران في نفس الصفحة (`btnName` و`btnGrade`) وعند الضغط على الأول يظهر خطأ حقل الثاني — ما السبب والحل؟ الحل: استخدام خاصية `ValidationGroup` لعزل كل مجموعة.'
+      'سؤال متكرر: عندك زرارين في نفس الصفحة ولما تضغط على الأول بيظهر خطأ حقل التاني — إيه الحل؟ استخدام خاصية `ValidationGroup` لفصل كل مجموعة لوحدها.'
   },
   {
     id: 'asp-vid-10',
@@ -366,12 +366,12 @@ protected void Page_Load(object sender, EventArgs e)
     title: 'التحقق المخصص (CustomValidator): الجمع بين Client-Side و Server-Side',
     subtitle: 'ClientValidationFunction (JS) + ServerValidate Event (C#)',
     summary:
-      'عندما تحتاج شرط تحقق خاص مثل "هل الرقم يقبل القسمة على 5؟" لا تكفي الأدوات الجاهزة، فنستخدم **`CustomValidator`**. والأفضل دائماً الجمع بين التحقق على العميل (للسرعة) وعلى الخادم (للأمان).',
+      'لو عايز شرط خاص زي "الرقم لازم يقبل القسمة على 5"، الأدوات الـ 5 الجاهزة مش هتنفع — فبنستخدم **CustomValidator** ونكتب الشرط بنفسنا مرة بـ JavaScript (للسرعة) ومرة بـ C# (للأمان).',
     keyPoints: [
-      '**مشكلة الاعتماد على `JavaScript` فقط**: إذا قام المستخدم بتعطيل `JavaScript` في المتصفح، يتوقف التحقق على العميل تماماً وقد تصل بيانات خاطئة لقاعدة البيانات.',
-      '**مشكلة الاعتماد على السيرفر فقط**: يتطلب `PostBack` في كل محاولة مما يبطئ الاستجابة ويزيد الضغط على الخادم.',
-      '**الحل المثالي (Best Practice)**: تطبيق الاثنين معاً — `ClientValidationFunction` (دالة `JavaScript` داخل `<script>` في `.aspx`) للتحقق الفوري بدون `PostBack`، وحدث `ServerValidate` (دالة `C#` في `.aspx.cs`) كحماية مضمونة إذا تم تعطيل `JavaScript`.',
-      'في كلتا الدالتين نقرأ قيمة الإدخال عبر `args.Value` ونحدد نتيجة التحقق عبر `args.IsValid = true;` أو `false;`.'
+      '**ليه JavaScript لوحدها مش كفاية؟** لأن المستخدم يقدر يعطّل JavaScript في المتصفح ويبعت بيانات غلط تعدّي على طول للسيرفر.',
+      '**وليه السيرفر لوحده مش مريح؟** لأنه هيعمل PostBack في كل محاولة غلط فيبطّئ الصفحة ويضغط على السيرفر.',
+      '**الحل الصح (الاثنين معاً)**: بنكتب دالة JavaScript في `ClientValidationFunction` تفحص فوراً بدون PostBack، وبنكتب نفس الشرط في حدث `ServerValidate` بـ C# كخط دفاع مضمون على السيرفر.',
+      'في الدالتين بنقرأ القيمة اللي كتبها المستخدم من `args.Value` ونرجّع النتيجة في `args.IsValid = true;` أو `false;`.'
     ],
     codeExample: {
       lang: 'csharp',

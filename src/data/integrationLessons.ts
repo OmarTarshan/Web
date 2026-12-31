@@ -8,12 +8,12 @@ export const integrationLessons: LessonCard[] = [
     title: 'الطرق الثلاث لربط CSS بصفحة HTML وأولوية التطبيق',
     subtitle: 'Inline, Internal & External CSS + Cascade Priority',
     summary:
-      'يمكن إضافة قواعد `CSS` إلى مستند `HTML` بثلاث طرق مختلفة؛ فهم الفرق بينها وأولوية التطبيق (`Cascading Order`) أساسي لبناء مواقع منظمة وسهلة الصيانة.',
+      'عندك 3 طرق تربط بيهم CSS بصفحة HTML: جوه الوسم مباشرة (Inline)، أو في `<style>` فوق (Internal)، أو في ملف `.css` منفصل (External — ودي الأفضل للمواقع الحقيقية).',
     keyPoints: [
-      '**1. التنسيق السطري (`Inline CSS`)**: عبر خاصية `style="..."` داخل وسم العنصر مباشرة — يفيد لتعديل عنصر واحد فقط لكنه يخلط الشكل بالمحتوى ويصعّب الصيانة.',
-      '**2. التنسيق الداخلي (`Internal CSS`)**: داخل وسم `<style>` في قسم `<head>` — يفيد لصفحة واحدة مستقلة أو لتجاوز تنسيق خارجي في صفحة معينة.',
-      '**3. التنسيق الخارجي (`External CSS` — الأفضل والأشهر)**: بملف منفصل امتداده `.css` (لا يحتوي أي وسوم `HTML`) ويُربط داخل `<head>` عبر `<link rel="stylesheet" href="styles.css">`؛ فيتيح تعديل تصميم الموقع كله من ملف واحد.',
-      '**ترتيب الأولوية (`Cascade & Specificity`)**: `Inline CSS` هو الأقوى ← يليه محدد `#id` ← ثم `.class` ← ثم محدد العنصر (`p`, `h1`) ← وأخيراً الإعدادات الافتراضية للمتصفح.'
+      '**1. Inline CSS**: بتكتب `style="..."` جوه الوسم نفسه — سريع لتعديل عنصر واحد، لكنه بيلخبط الكود لو كتر.',
+      '**2. Internal CSS**: بتكتب `<style>` جوه `<head>` — مناسب لصفحة واحدة بس.',
+      '**3. External CSS (الأفضل والأشهر)**: بتعمل ملف `.css` مستقل وتربطه بـ `<link rel="stylesheet" href="styles.css">`؛ كده تعديل واحد في الملف بيغيّر شكل الموقع كله.',
+      '**مين يكسب لو في تعارض (الأولوية)؟**: `Inline CSS` هو الأقوى ← بعده `#id` ← بعده `.class` ← بعده اسم العنصر (`p`, `h1`) ← وأخيراً افتراضي المتصفح.'
     ],
     codeExample: {
       lang: 'html',
@@ -35,8 +35,13 @@ export const integrationLessons: LessonCard[] = [
 </body>
 </html>`
     },
+    liveDemo: {
+      height: 102,
+      html: `<p style="margin:0 0 6px;font-size:13px;font-weight:700;">1. Internal CSS (p { color: navy; })</p><p style="margin:0;font-size:13px;font-weight:700;color:crimson;">2. Inline CSS wins! (style="color: crimson;")</p>`,
+      css: `p{color:navy;}`
+    },
     examTip:
-      'سؤال متكرر في الامتحان: إذا كان لوسم `<p>` لون `blue` في ملف خارجي ولون `green` في `<style>` داخلي ولون `red` في `style="color:red"` سطري، فما اللون الذي سيظهر؟ الإجابة: `red` لأن `Inline CSS` له أعلى أولوية.'
+      'سؤال متكرر في الامتحان: لو `<p>` واخد لون أزرق في ملف خارجي وأخضر في `<style>` وأحمر في `style="color:red"`، هيظهر أنهي لون؟ **الأحمر** لأن `Inline CSS` ليه أعلى أولوية.'
   },
   {
     id: 'int-classes-ids-components',
@@ -45,11 +50,11 @@ export const integrationLessons: LessonCard[] = [
     title: 'بناء مكونات متكررة بـ class وعناصر فريدة بـ id',
     subtitle: 'Reusable Card Components, Multiple Classes & Unique IDs',
     summary:
-      'الدمج الاحترافي بين `HTML` و`CSS` يعتمد على فصل الهيكل الدلالي (`div`, `h2`, `p`, `span`) عن التنسيق باستخدام `class` للمكونات المتكررة و`id` للعناصر الفريدة.',
+      'الطريقة الصح لدمج HTML وCSS إنك تدي الـ `class` للبطاقات والعناصر اللي بتتكرر (زي بطاقات المدن)، وتدي الـ `id` للعنصر الفريد اللي مش بيتكرر (زي العنوان الرئيسي).',
     keyPoints: [
-      'يمكن لمجموعة بطاقات متشابهة أن تشترك في نفس الكلاس مثل `class="city"`، بينما يأخذ العنوان الرئيسي `id="myHeader"` لتنسيق فريد.',
-      'يمكن إعطاء العنصر أكثر من كلاس في نفس الوقت (`class="city featured"`) لدمج التنسيق العام مع تنسيق تمييز إضافي.',
-      'تخصيص كلاس لعنصر محدد مثل `span.note` يطبّق التنسيق فقط على وسوم `<span>` التي تحمل الكلاس `note` دون غيرها.'
+      'كل بطاقات المدن بتاخد نفس الكلاس `class="city"` عشان يطلعوا بنفس الشكل، والعنوان الرئيسي بياخد `id="myHeader"`.',
+      'تقدر تدي عنصر واحد أكتر من كلاس مع بعض زي `class="city featured"` عشان ياخد الشكل العام + تمييز إضافي (زي خط أخضر على الجنب).',
+      'لما تكتب `span.note` في CSS فده معناه: طبّق التنسيق ده على وسوم `<span>` اللي واخدة كلاس `note` بس.'
     ],
     codeExample: {
       lang: 'html',
@@ -94,9 +99,9 @@ span.note {
 }`
     },
     liveDemo: {
-      height: 185,
-      html: `<h3 id="myHeader" style="margin:0 0 10px;">World Capitals</h3><div class="city featured"><strong>Cairo</strong> — Capital of <span class="note">Egypt</span></div><div class="city"><strong>London</strong> — Capital of England</div>`,
-      css: `#myHeader{background:#dbeafe;color:#0f172a;padding:10px;text-align:center;border-radius:8px;font-size:15px;}.city{background:#1e293b;color:#fff;padding:10px 12px;margin:8px 0;border-radius:8px;font-size:13px;}.featured{border-left:5px solid #10b981;}span.note{color:#fbbf24;font-weight:700;}`
+      height: 196,
+      html: `<h3 id="myHeader" style="margin:0 0 10px;">World Capitals</h3><div class="city featured"><strong style="font-size:15px;">Cairo</strong><p style="margin:4px 0 0;">The capital of <span class="note">Egypt</span>.</p></div><div class="city"><strong style="font-size:15px;">London</strong><p style="margin:4px 0 0;">The capital of England.</p></div>`,
+      css: `#myHeader{background:#dbeafe;color:#0f172a;padding:10px;text-align:center;border-radius:8px;font-size:16px;}.city{background:#1e293b;color:#fff;padding:10px 14px;margin:8px 0;border-radius:8px;font-size:13px;}.featured{border-left:6px solid #10b981;}span.note{color:#fbbf24;font-weight:700;}`
     }
   },
   {
@@ -106,12 +111,12 @@ span.note {
     title: 'تنسيق الروابط والجداول والقوائم لتتحول لمكونات حقيقية',
     subtitle: 'Link States, Clean Tables & Horizontal Navigation Bars',
     summary:
-      'باستخدام `CSS` يمكن تحويل الروابط العادية إلى أزرار، والقائمة غير المرتبة `<ul>` إلى شريط تنقل أفقي (`Navbar`)، والجدول العادي إلى جدول منظم سهل القراءة.',
+      'بشوية قواعد CSS بسيطة تقدر تحوّل الرابط العادي لزرار شيك، والقائمة `<ul>` لشريط تنقل أفقي (Navbar)، والجدول البسيط لجدول منظم يفتح النفس للقراءة.',
     keyPoints: [
-      'حالات الرابط (`Pseudo-classes`) بالترتيب الصحيح: `a:link` (عادي)، `a:visited` (تمت زيارته)، `a:hover` (عند مرور الماوس)، `a:active` (أثناء الضغط).',
-      'لتحويل رابط إلى زر نضيف `display: inline-block; padding: 10px 18px; text-decoration: none; background-color: ...;`.',
-      'لجعل الجدول احترافياً: `border-collapse: collapse; width: 100%;` مع `padding` للخلايا وتلوين الصفوف الزوجية بـ `tr:nth-child(even)`.',
-      'لتحويل `<ul>` إلى شريط تنقل: نزيل النقاط بـ `list-style-type: none;` ونستخدم `display: flex; gap: 12px;` أو `display: inline-block;`.'
+      'حالات الرابط بتتكتب بالترتيب ده: `a:link` (عادي)، `a:visited` (اتفتح قبل كده)، `a:hover` (لما الماوس يقف عليه)، و`a:active` (لحظة الضغطة).',
+      'عشان تحوّل رابط لزرار: ادّيله `display: inline-block; padding: 10px 18px; text-decoration: none; background-color: ...;`.',
+      'عشان الجدول يطلع نضيف: اكتب `border-collapse: collapse; width: 100%;` مع `padding` للخلايا ولون خلفية مميز لـ `th`.',
+      'عشان تحوّل `<ul>` لـ Navbar أفقي: شيل النقط بـ `list-style-type: none;` ورص العناصر جنب بعض بـ `display: flex; gap: 12px;`.'
     ],
     codeExample: {
       lang: 'css',
@@ -144,6 +149,11 @@ a.btn {
 a.btn:hover {
   background-color: #047857;
 }`
+    },
+    liveDemo: {
+      height: 162,
+      html: `<table><tr><th>Course</th><th>Code</th></tr><tr><td>Web Development</td><td>IT 201</td></tr><tr><td>Database Systems</td><td>IT 205</td></tr></table><div style="margin-top:10px;"><a href="#" onclick="return false;" class="btn">Hover Me (a.btn)</a></div>`,
+      css: `table{width:100%;border-collapse:collapse;font-size:13px;}th,td{border:1px solid #cbd5e1;padding:6px 10px;text-align:left;}th{background:#0f172a;color:#fff;}a.btn{display:inline-block;padding:7px 14px;background:#059669;color:#fff;text-decoration:none;border-radius:7px;font-size:13px;font-weight:700;}a.btn:hover{background:#047857;}`
     }
   },
   {
@@ -153,12 +163,12 @@ a.btn:hover {
     title: 'تصميم بطاقة ونموذج متكامل (Component Blueprint)',
     subtitle: 'Combining Semantic HTML Structure with Modern CSS Layout',
     summary:
-      'في الامتحان العملي غالباً ما يُطلب منك بناء عنصر كامل يجمع بين `HTML` و`CSS` مثل بطاقة طالب (`Profile Card`) أو نموذج تسجيل منسق بحدود وحشوات وألوان واضحة.',
+      'في الامتحان العملي غالباً بيتطلب منك تبني مكون كامل يجمع HTML مع CSS (زي بطاقة تسجيل دخول). السر إنك تبني الهيكل صح الأول وبعدها تنسقه خطوة بخطوة.',
     keyPoints: [
-      'ابدأ دائماً بكتابة هيكل `HTML` النظيف أولاً (`div` للحاوية، `h2` للعنوان، `p` للوصف، `label` و`input` و`button` للنماذج).',
-      'أعطِ كل عنصر كلاس أو معرّف واضح (`card`, `btn-submit`, `form-box`).',
-      'طبّق `box-sizing: border-box;` وحدد `width` مع `margin: 20px auto;` لتوسيط البطاقة أو النموذج في الصفحة.',
-      'أضف `padding` مريح وحدود `border` مع `border-radius` وتباين ألوان واضح بين النص والخلفية.'
+      'ابدأ دايماً بكتابة HTML نضيف (`div` للحاوية، `h2` للعنوان، `label` و`input` و`button` للحقول).',
+      'ادّي كل عنصر اسم كلاس واضح عشان تعرف تمسكه بسهولة في CSS.',
+      'استخدم `box-sizing: border-box;` وحدد `width` مع `margin: 20px auto;` عشان البطاقة تيجي في نص الصفحة بالظبط.',
+      'اضبط `padding` مريح و`border` واضح و`border-radius` عشان الشكل يطلع مرتب.'
     ],
     codeExample: {
       lang: 'html',
@@ -202,6 +212,11 @@ a.btn:hover {
   border-radius: 6px;
   font-weight: bold;
 }`
+    },
+    liveDemo: {
+      height: 208,
+      html: `<div class="login-card"><h2 style="margin:0 0 10px;font-size:17px;">Student Login</h2><form onsubmit="event.preventDefault();"><label for="st-id" style="font-size:13px;font-weight:700;">Student ID</label><input type="text" id="st-id" placeholder="20260123" /><button type="submit">Sign In</button></form></div>`,
+      css: `.login-card{width:100%;max-width:300px;margin:4px auto;padding:16px;border:2px solid #0f172a;border-radius:12px;background:#fff;}.login-card input{width:100%;padding:8px 10px;margin:6px 0 12px;border:1px solid #94a3b8;border-radius:6px;box-sizing:border-box;}.login-card button{width:100%;padding:9px;background:#059669;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;}`
     }
   }
 ];
