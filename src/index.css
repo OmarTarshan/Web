@@ -180,14 +180,19 @@ body {
   z-index: 300;
 }
 
+.top-header .container.header-bar {
+  max-width: 1460px;
+}
+
 .header-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   min-height: 60px;
   padding-top: 8px;
   padding-bottom: 8px;
+  flex-wrap: nowrap;
 }
 
 .brand-group {
@@ -230,8 +235,19 @@ body {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 3px 2px;
+}
+
+.desktop-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-tab {
@@ -239,13 +255,14 @@ body {
   color: var(--text);
   border: 2px solid var(--border-color);
   box-shadow: var(--shadow-sm);
-  padding: 5px 11px;
+  padding: 5px 10px;
   border-radius: 9px;
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -2432,13 +2449,26 @@ body {
 }
 
 /* Responsive */
-@media (max-width: 960px) {
-  .desktop-nav {
+@media (max-width: 1260px) {
+  .brand-title {
     display: none;
   }
-  .menu-toggle-btn {
-    display: inline-flex;
+  .nav-tab {
+    padding: 5px 8px;
+    font-size: 0.77rem;
   }
+}
+
+@media (max-width: 1080px) {
+  .saved-btn-label {
+    display: none;
+  }
+  .saved-header-btn {
+    padding: 0 9px;
+  }
+}
+
+@media (max-width: 960px) {
   .tools-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2447,6 +2477,31 @@ body {
   }
   .solution-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .menu-toggle-btn {
+    display: none !important;
+  }
+  .header-bar {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding-top: 7px;
+    padding-bottom: 6px;
+  }
+  .desktop-nav {
+    display: flex !important;
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 3px 1px 4px;
+  }
+  .nav-tab {
+    padding: 5px 10px;
+    font-size: 0.79rem;
   }
 }
 
