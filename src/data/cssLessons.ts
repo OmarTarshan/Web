@@ -44,9 +44,9 @@ h1, h2 {
 }`
     },
     liveDemo: {
+      fromCode: true,
       height: 145,
-      html: `<h1 id="main-title" style="margin:0 0 8px;font-size:18px;">#main-title (Centered)</h1><div class="card"><h2 style="margin:0 0 4px;font-size:14px;">.card component</h2><p style="margin:0;font-size:13px;">Paragraph styled by element selector (navy text).</p></div>`,
-      css: `p{color:navy;line-height:1.6;}.card{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:8px;padding:10px 12px;}#main-title{text-align:center;color:#0284c7;}h1,h2{font-family:Arial,Helvetica,sans-serif;}`
+      html: `<h1 id="main-title" style="margin:0 0 8px;font-size:18px;">#main-title</h1><div class="card"><h2 style="margin:0 0 4px;font-size:14px;">.card</h2><p style="margin:0;font-size:13px;">Paragraph styled with p { color: navy; line-height: 1.6; }</p></div>`
     }
   },
   {
@@ -73,9 +73,9 @@ h1, h2 {
 }`
     },
     liveDemo: {
-      height: 112,
-      html: `<h1 style="margin:0 0 8px;font-size:16px;border-radius:6px;">rgba(12, 120, 55, 0.3) — Soft Transparent Green</h1><div style="display:flex;gap:8px;font-size:12px;font-weight:700;"><span style="background:rgba(12,120,55,1);color:#fff;padding:4px 10px;border-radius:5px;">alpha: 1.0</span><span style="background:rgba(12,120,55,0.5);color:#0f172a;padding:4px 10px;border-radius:5px;">alpha: 0.5</span><span style="background:rgba(12,120,55,0.2);color:#0f172a;padding:4px 10px;border-radius:5px;">alpha: 0.2</span></div>`,
-      css: `h1{color:#0f172a;background-color:rgba(12,120,55,0.3);padding:10px 12px;}`
+      fromCode: true,
+      height: 82,
+      html: `<h1 style="margin:0;font-size:17px;">Heading with rgba(12, 120, 55, 0.3)</h1>`
     }
   },
   {
@@ -111,9 +111,9 @@ p {
 }`
     },
     liveDemo: {
-      height: 125,
-      html: `<h1 style="margin:0 0 8px;">Styled Serif Heading</h1><p style="margin:0;font-size:13px;">Notice the 25px first-line indentation (text-indent) and comfortable line-height on this paragraph.</p>`,
-      css: `h1{font-family:"Times New Roman",Georgia,serif;font-size:24px;font-weight:bold;font-style:italic;text-align:center;text-shadow:2px 2px 5px rgba(0,0,0,0.25);}p{font-family:Arial,Helvetica,sans-serif;line-height:1.7;text-indent:25px;}`
+      fromCode: true,
+      height: 128,
+      html: `<h1 style="margin:0 0 8px;">Styled Heading</h1><p style="margin:0;font-size:13px;">Paragraph with Arial font, 1.7 line-height, and 25px text-indent.</p>`
     }
   },
   {
@@ -145,9 +145,9 @@ p {
 }`
     },
     liveDemo: {
-      height: 118,
-      html: `<div class="demo-b1">border: 4px solid green</div><div class="demo-b2">border: 2px solid purple; border-radius: 16px</div>`,
-      css: `.demo-b1{border:4px solid #15803d;padding:8px 12px;margin-bottom:8px;font-weight:700;font-size:13px;}.demo-b2{border:2px solid #7e22ce;border-radius:16px;padding:8px 12px;font-weight:700;font-size:13px;background:#faf5ff;}`
+      fromCode: true,
+      height: 126,
+      html: `<h1 style="margin:0 0 10px;padding:6px 10px;font-size:15px;">h1: 4px solid green</h1><div class="rounded-box" style="padding:8px 12px;font-size:13px;font-weight:700;">.rounded-box: 2px solid purple + border-radius: 16px</div>`
     }
   },
   {
@@ -168,17 +168,18 @@ p {
       lang: 'css',
       title: 'توسيط حاوية وتطبيق Box Model بدقة',
       code: `.container-box {
-  width: 600px;
+  width: 320px;
+  max-width: 100%;
   padding: 20px;
   border: 3px solid #0284c7;
-  margin: 24px auto; /* توسيط أفقي تلقائي */
+  margin: 16px auto; /* توسيط أفقي تلقائي */
   box-sizing: border-box;
 }`
     },
     liveDemo: {
-      height: 126,
-      html: `<div class="m-outer"><div style="font-size:11px;font-weight:700;color:#b45309;margin-bottom:4px;">Margin (Outside Border)</div><div class="b-box"><div style="font-size:11px;font-weight:700;color:#0369a1;margin-bottom:4px;">Padding (Inside Border)</div><div class="p-box">Content Area</div></div></div>`,
-      css: `.m-outer{background:#fef3c7;padding:10px 12px;border:1.5px dashed #d97706;border-radius:8px;text-align:center;}.b-box{width:76%;margin:0 auto;border:3px solid #0284c7;background:#e0f2fe;padding:10px 12px;border-radius:6px;}.p-box{background:#ffffff;padding:7px;font-size:13px;font-weight:700;color:#0f172a;border:1px dashed #0284c7;}`
+      fromCode: true,
+      height: 120,
+      html: `<div class="container-box" style="background:#e0f2fe;font-size:13px;font-weight:700;text-align:center;">.container-box (width: 320px, padding: 20px, margin: 16px auto)</div>`
     },
     examTip:
       'سؤال مضمون في الامتحان: الفرق بين `padding` (مسافة داخلية) و`margin` (مسافة خارجية)، وإزاي توسّط `div` (بتحديد `width` مع `margin: auto;`).'
@@ -212,11 +213,6 @@ p {
   background-position: right top;
   background-size: cover;
 }`
-    },
-    liveDemo: {
-      height: 112,
-      html: `<div class="hero-banner"><strong style="font-size:15px;">.hero-banner</strong><div style="font-size:12px;opacity:0.9;margin-top:4px;">background-size: cover; background-repeat: no-repeat;</div></div>`,
-      css: `.hero-banner{padding:18px 16px;border-radius:10px;color:#fff;background:linear-gradient(135deg,#0f172a 0%,#0284c7 100%);background-repeat:no-repeat;background-size:cover;}`
     }
   }
 ];

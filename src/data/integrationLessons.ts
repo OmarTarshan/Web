@@ -30,15 +30,16 @@ export const integrationLessons: LessonCard[] = [
   </style>
 </head>
 <body>
+  <p>This paragraph uses Internal CSS (navy).</p>
+
   <!-- 3. Inline CSS (أعلى أولوية لهذا العنصر فقط) -->
-  <p style="color: crimson;">This paragraph overrides internal &amp; external CSS!</p>
+  <p style="color: crimson;">This paragraph overrides internal and external CSS!</p>
 </body>
 </html>`
     },
     liveDemo: {
-      height: 102,
-      html: `<p style="margin:0 0 6px;font-size:13px;font-weight:700;">1. Internal CSS (p { color: navy; })</p><p style="margin:0;font-size:13px;font-weight:700;color:crimson;">2. Inline CSS wins! (style="color: crimson;")</p>`,
-      css: `p{color:navy;}`
+      fromCode: true,
+      height: 100
     },
     examTip:
       'سؤال متكرر في الامتحان: لو `<p>` واخد لون أزرق في ملف خارجي وأخضر في `<style>` وأحمر في `style="color:red"`، هيظهر أنهي لون؟ **الأحمر** لأن `Inline CSS` ليه أعلى أولوية.'
@@ -99,9 +100,8 @@ span.note {
 }`
     },
     liveDemo: {
-      height: 196,
-      html: `<h3 id="myHeader" style="margin:0 0 10px;">World Capitals</h3><div class="city featured"><strong style="font-size:15px;">Cairo</strong><p style="margin:4px 0 0;">The capital of <span class="note">Egypt</span>.</p></div><div class="city"><strong style="font-size:15px;">London</strong><p style="margin:4px 0 0;">The capital of England.</p></div>`,
-      css: `#myHeader{background:#dbeafe;color:#0f172a;padding:10px;text-align:center;border-radius:8px;font-size:16px;}.city{background:#1e293b;color:#fff;padding:10px 14px;margin:8px 0;border-radius:8px;font-size:13px;}.featured{border-left:6px solid #10b981;}span.note{color:#fbbf24;font-weight:700;}`
+      fromCode: true,
+      height: 290
     }
   },
   {
@@ -151,9 +151,9 @@ a.btn:hover {
 }`
     },
     liveDemo: {
-      height: 162,
-      html: `<table><tr><th>Course</th><th>Code</th></tr><tr><td>Web Development</td><td>IT 201</td></tr><tr><td>Database Systems</td><td>IT 205</td></tr></table><div style="margin-top:10px;"><a href="#" onclick="return false;" class="btn">Hover Me (a.btn)</a></div>`,
-      css: `table{width:100%;border-collapse:collapse;font-size:13px;}th,td{border:1px solid #cbd5e1;padding:6px 10px;text-align:left;}th{background:#0f172a;color:#fff;}a.btn{display:inline-block;padding:7px 14px;background:#059669;color:#fff;text-decoration:none;border-radius:7px;font-size:13px;font-weight:700;}a.btn:hover{background:#047857;}`
+      fromCode: true,
+      height: 180,
+      html: `<table><tr><th>Course</th><th>Code</th></tr><tr><td>Web Development</td><td>IT 201</td></tr><tr><td>Database Systems</td><td>IT 205</td></tr></table><div style="margin-top:12px;"><a href="#" class="btn">Explore Courses</a></div>`
     }
   },
   {
@@ -214,9 +214,9 @@ a.btn:hover {
 }`
     },
     liveDemo: {
-      height: 208,
-      html: `<div class="login-card"><h2 style="margin:0 0 10px;font-size:17px;">Student Login</h2><form onsubmit="event.preventDefault();"><label for="st-id" style="font-size:13px;font-weight:700;">Student ID</label><input type="text" id="st-id" placeholder="20260123" /><button type="submit">Sign In</button></form></div>`,
-      css: `.login-card{width:100%;max-width:300px;margin:4px auto;padding:16px;border:2px solid #0f172a;border-radius:12px;background:#fff;}.login-card input{width:100%;padding:8px 10px;margin:6px 0 12px;border:1px solid #94a3b8;border-radius:6px;box-sizing:border-box;}.login-card button{width:100%;padding:9px;background:#059669;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;}`
+      fromCode: true,
+      height: 245,
+      css: `.login-card{max-width:100%;margin:6px auto;}`
     }
   }
 ];

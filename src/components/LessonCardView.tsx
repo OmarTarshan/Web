@@ -58,19 +58,52 @@ function CodeBlock({ block }: { block: CodeBlockData }) {
   );
 }
 
-function VisualDemoPreview({ demo }: { demo: LiveDemoData }) {
-  const doc = `<!DOCTYPE html>
+function VisualDemoPreview({
+  demo,
+  codeExample,
+  extraCode
+}: {
+  demo: LiveDemoData;
+  codeExample?: CodeBlockData;
+  extraCode?: CodeBlockData;
+}) {
+  let rawHtml = demo.html || '';
+  let rawCss = demo.css || '';
+
+  if (demo.fromCode && codeExample) {
+    const lang = codeExample.lang.toLowerCase();
+    if (lang === 'html') {
+      rawHtml = codeExample.code;
+      if (extraCode && extraCode.lang.toLowerCase() === 'css') {
+        rawCss = `${extraCode.code}\n${rawCss}`;
+      }
+    } else if (lang === 'css') {
+      rawCss = `${codeExample.code}\n${rawCss}`;
+    }
+  }
+
+  // Prevent form submissions or "#" links inside the preview iframe from navigating
+  const safeScript = `<script>document.addEventListener('submit',function(e){e.preventDefault();});document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a'):null;if(a&&a.getAttribute('href')==='#')e.preventDefault();});</script>`;
+  const baseStyle = `<style>*{box-sizing:border-box;}html,body{direction:ltr;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;padding:12px 14px;background:#ffffff;color:#0f172a;line-height:1.5;}${rawCss}</style>`;
+
+  let doc: string;
+  if (/<!DOCTYPE\s+html>/i.test(rawHtml) || /<html\b/i.test(rawHtml)) {
+    // Full HTML document from codeExample: strip missing external styles.css and inject safe preview style
+    const cleaned = rawHtml.replace(/<link[^>]+href=["']styles\.css["'][^>]*>/gi, '');
+    doc = cleaned.includes('</head>')
+      ? cleaned.replace('</head>', `${baseStyle}</head>`)
+      : `${baseStyle}${cleaned}`;
+    doc = doc.includes('</body>') ? doc.replace('</body>', `${safeScript}</body>`) : `${doc}${safeScript}`;
+  } else {
+    doc = `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8" />
-<style>
-  * { box-sizing: border-box; }
-  html, body { direction: ltr; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; margin: 0; padding: 12px 14px; background: #ffffff; color: #0f172a; line-height: 1.5; }
-  ${demo.css || ''}
-</style>
+${baseStyle}
 </head>
-<body>${demo.html}</body>
+<body>${rawHtml}${safeScript}</body>
 </html>`;
+  }
 
   return (
     <div className="lesson-demo-box">
@@ -259,7 +292,13 @@ export function LessonCardView({
 
       {lesson.codeExample && <CodeBlock block={lesson.codeExample} />}
       {lesson.extraCode && <CodeBlock block={lesson.extraCode} />}
-      {lesson.liveDemo && <VisualDemoPreview demo={lesson.liveDemo} />}
+      {lesson.liveDemo && (
+        <VisualDemoPreview
+          demo={lesson.liveDemo}
+          codeExample={lesson.codeExample}
+          extraCode={lesson.extraCode}
+        />
+      )}
 
       {lesson.note && (
         <div className="note-box">

@@ -28,7 +28,8 @@ export interface MaterialFileData {
 }
 
 export interface LiveDemoData {
-  html: string;
+  fromCode?: boolean;
+  html?: string;
   css?: string;
   height?: number;
 }

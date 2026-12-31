@@ -166,7 +166,7 @@ export const aspnetLessons: LessonCard[] = [
     CodeBehind="Site1.master.cs" Inherits="MyApp.Site1" %>
 
 <form id="form1" runat="server">
-  <header>Shared Site Header &amp; Navigation</header>
+  <header>Shared Site Header and Navigation</header>
 
   <main>
     <asp:ContentPlaceHolder ID="MainContent" runat="server" />

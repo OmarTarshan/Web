@@ -33,8 +33,8 @@ export const htmlLessons: LessonCard[] = [
 </html>`
     },
     liveDemo: {
-      height: 122,
-      html: `<h1 style="margin:0 0 8px;font-size:22px;">Welcome to HTML5</h1><p style="margin:0 0 10px;font-size:14px;">This is a paragraph with a line break.<br>Second line here.</p><hr style="border:none;border-top:2px solid #cbd5e1;margin:0;">`
+      fromCode: true,
+      height: 132
     },
     examTip:
       'سؤال متكرر في الامتحان: الفرق بين `<!DOCTYPE html>` و`<html>` — الأول مجرد إعلان لنوع المستند ومش وسم، أما `<html>` فهو العنصر الجذري للصفحة.'
@@ -63,9 +63,16 @@ export const htmlLessons: LessonCard[] = [
         ['`<abbr>` / `<blockquote>`', 'اختصار بتلميح / اقتباس فقرة', '`<abbr title="World Wide Web">WWW</abbr>`']
       ]
     },
+    codeExample: {
+      lang: 'html',
+      title: 'مثال عملي لوسوم العناوين وتنسيق النصوص',
+      code: `<h2>Heading H2</h2>
+<p><strong>Strong</strong>, <em>Italic</em>, <mark>Marked</mark>, <del>200</del> <ins>150</ins></p>
+<p>Formula: H<sub>2</sub>O | Power: 10<sup>2</sup></p>`
+    },
     liveDemo: {
-      height: 128,
-      html: `<h2 style="margin:0 0 6px;font-size:18px;">Heading H2</h2><p style="margin:0 0 6px;font-size:14px;"><strong>Strong</strong>, <em>Italic</em>, <mark style="background:#fef08a;padding:1px 4px;">Marked</mark>, <del>200 EGP</del> <ins>150 EGP</ins></p><p style="margin:0;font-size:14px;">Formula: H<sub>2</sub>O &nbsp;|&nbsp; Power: 10<sup>2</sup> &nbsp;|&nbsp; Hover: <abbr title="World Wide Web">WWW</abbr></p>`
+      fromCode: true,
+      height: 128
     }
   },
   {
@@ -96,10 +103,6 @@ export const htmlLessons: LessonCard[] = [
 <a href="about.html">
   <img src="images/logo.png" alt="Site Logo" width="120">
 </a>`
-    },
-    liveDemo: {
-      height: 118,
-      html: `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;"><a href="#chapter4" style="color:#0284c7;font-weight:700;">Jump to Chapter 4 ↓</a><span style="color:#94a3b8;">|</span><a href="https://www.w3schools.com" target="_blank" style="color:#ea580c;font-weight:700;">Visit W3Schools ↗</a></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="background:tomato;color:#fff;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;">Tomato</span><span style="background:#0284c7;color:#fff;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;">#0284c7</span><span style="background:rgba(255,99,71,0.45);color:#0f172a;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;">rgba(..., 0.45)</span></div>`
     }
   },
   {
@@ -125,10 +128,6 @@ export const htmlLessons: LessonCard[] = [
 <p>
   <a href="https://example.com" target="iframe_a">Open inside Iframe</a>
 </p>`
-    },
-    liveDemo: {
-      height: 136,
-      html: `<div style="border:2px solid #0f172a;border-radius:6px;padding:10px 12px;background:#f8fafc;margin-bottom:8px;"><div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">iframe name="iframe_a"</div><div id="box" style="font-size:13px;font-weight:600;color:#0f172a;">Page loaded inside the embedded frame (demo.html)</div></div><a href="#" onclick="document.getElementById('box').textContent='Target page opened inside iframe_a!';return false;" style="color:#0284c7;font-size:13px;font-weight:700;">Open inside Iframe (target="iframe_a")</a>`
     }
   },
   {
@@ -162,8 +161,8 @@ export const htmlLessons: LessonCard[] = [
 </table>`
     },
     liveDemo: {
+      fromCode: true,
       height: 122,
-      html: `<table><caption>Student Grades</caption><tr><th>Name</th><th colspan="2">Courses</th></tr><tr><td>Ahmed</td><td>HTML</td><td>CSS</td></tr></table>`,
       css: `table{width:100%;border-collapse:collapse;font-size:13px;}caption{font-weight:700;margin-bottom:6px;color:#0f172a;}th,td{border:1px solid #94a3b8;padding:6px 10px;text-align:left;}th{background:#f1f5f9;}`
     },
     examTip:
@@ -188,7 +187,7 @@ export const htmlLessons: LessonCard[] = [
       lang: 'html',
       title: 'القوائم الثلاث مع حاويات div و span',
       code: `<div class="box">
-  <p>Web tracks include <span class="highlight">Frontend</span> &amp; Backend:</p>
+  <p>Web tracks include <span class="highlight">Frontend</span> and Backend:</p>
   <ol type="A">
     <li>HTML5</li>
     <li>CSS3</li>
@@ -200,8 +199,9 @@ export const htmlLessons: LessonCard[] = [
 </div>`
     },
     liveDemo: {
+      fromCode: true,
       height: 168,
-      html: `<div style="border:2px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#f8fafc;font-size:13px;"><p style="margin:0 0 6px;">Web tracks include <span style="background:#fef08a;padding:1px 5px;border-radius:4px;font-weight:700;">Frontend</span> &amp; Backend:</p><ol type="A" style="margin:0 0 8px;padding-left:22px;"><li>HTML5</li><li>CSS3</li></ol><dl style="margin:0;"><dt style="font-weight:700;color:#0284c7;">HTML</dt><dd style="margin:2px 0 0 16px;color:#334155;">Defines the structure of web pages.</dd></dl></div>`
+      css: `.box{border:1.5px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#f8fafc;font-size:13px;}.box p,.box ol,.box dl{margin:0 0 6px;}.highlight{background:#fef08a;padding:1px 5px;border-radius:4px;font-weight:700;}dt{font-weight:700;color:#0284c7;}`
     }
   },
   {
@@ -232,8 +232,9 @@ function displayResult() {
 </script>`
     },
     liveDemo: {
-      height: 102,
-      html: `<h3 id="myHeader" style="margin:0 0 8px;color:#0f172a;">Hello World!</h3><button type="button" onclick="document.getElementById('myHeader').innerHTML='Have a nice day!'" style="padding:6px 12px;background:#ea580c;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">Change text</button>`
+      fromCode: true,
+      height: 112,
+      css: `h1{margin:0 0 10px;font-size:22px;}button{padding:6px 12px;background:#ea580c;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;}`
     },
     examTip:
       'نقطة امتحانية مضمونة: `id` لعنصر واحد فقط (`#id` و`getElementById`)، أما `class` فيتكرر على عدة عناصر (`.class`).'
@@ -260,10 +261,6 @@ function displayResult() {
         ['`©` (حقوق النشر)', '`&copy;`', '`&#169;`'],
         ['مسافة ثابتة', '`&nbsp;`', '`&#160;`']
       ]
-    },
-    liveDemo: {
-      height: 82,
-      html: `<div style="font-size:14px;display:flex;flex-direction:column;gap:6px;"><div>Writing tags as text: <code>&lt;p&gt;Hello &amp; Welcome&lt;/p&gt;</code></div><div>Copyright entity: <strong>&copy; 2026 IT 201</strong></div></div>`
     }
   },
   {
@@ -306,8 +303,9 @@ function displayResult() {
 </form>`
     },
     liveDemo: {
-      height: 185,
-      html: `<form onsubmit="event.preventDefault();document.getElementById('fmsg').textContent='Form submitted cleanly!';"><fieldset style="border:1.5px solid #94a3b8;border-radius:8px;padding:10px 12px;font-size:13px;"><legend style="font-weight:700;padding:0 6px;">Student Registration</legend><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;"><input type="text" placeholder="Enter name" style="padding:5px 8px;border:1px solid #94a3b8;border-radius:5px;" /><input type="email" placeholder="student@uni.edu" style="padding:5px 8px;border:1px solid #94a3b8;border-radius:5px;" /></div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;"><label><input type="radio" name="tr" checked /> Web</label><label><input type="radio" name="tr" /> Database</label><select style="padding:4px 8px;border:1px solid #94a3b8;border-radius:5px;"><option>Level 2</option><option>Level 3</option></select><button type="submit" style="padding:5px 12px;background:#0284c7;color:#fff;border:none;border-radius:5px;font-weight:700;cursor:pointer;">Register</button></div><div id="fmsg" style="margin-top:6px;color:#059669;font-weight:700;font-size:12px;"></div></fieldset></form>`
+      fromCode: true,
+      height: 205,
+      css: `fieldset{border:1.5px solid #94a3b8;border-radius:8px;padding:10px 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}legend{font-weight:700;padding:0 6px;}input[type="text"],input[type="email"],select{padding:4px 8px;border:1px solid #94a3b8;border-radius:5px;}button{padding:5px 12px;background:#0284c7;color:#fff;border:none;border-radius:5px;font-weight:700;cursor:pointer;}`
     },
     examTip:
       'فرق امتحاني شهير: الحقل الـ `readonly` بتتبعت قيمته مع النموذج، أما الـ `disabled` فلا بتتبعت قيمته أبداً. وحذف خاصية `name` بيمنع إرسال الحقل!'
