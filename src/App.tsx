@@ -81,7 +81,7 @@ const SECTIONS: SectionMeta[] = [
     id: 'compiler',
     label: 'المحرر المباشر',
     enTag: 'Live HTML/CSS Compiler',
-    description: 'محرر كود فوري مع معاينة حية وتحديات عملية امتحانية بتصحيح ذكي يعتمد على النتيجة الفعلية.',
+    description: 'محرر كود فوري مع معاينة حية وتحديات عملية لتطبيق ما درسته مباشرة.',
     themeClass: 'theme-compiler',
     group: 'tool',
     icon: Terminal
@@ -89,8 +89,8 @@ const SECTIONS: SectionMeta[] = [
   {
     id: 'flashcards',
     label: 'البطاقات',
-    enTag: '3D Flip Flashcards',
-    description: 'بطاقات مراجعة ثلاثية الأبعاد بترتيب ثابت بدون تكرار لتثبيت القواعد والمصطلحات مع تتبع الإتقان.',
+    enTag: 'Flashcards',
+    description: 'راجع أهم القواعد والمصطلحات بسرعة وعلّم على اللي أتقنته.',
     themeClass: 'theme-flashcards',
     group: 'tool',
     icon: Sparkles
@@ -380,7 +380,7 @@ export default function App() {
                 مراجعة الويب — <bdi dir="ltr">HTML</bdi> و<bdi dir="ltr">CSS</bdi> و<bdi dir="ltr">ASP.NET</bdi>
               </h1>
               <p>
-                مراجعة شاملة لمنهج الويب <bdi dir="ltr">IT 201</bdi>: ملخصات واضحة لكل محاور الكتاب وقائمة فيديوهات <bdi dir="ltr">ASP.NET</bdi> العشرة، مع محرر كود <bdi dir="ltr">HTML + CSS</bdi> مباشر بتصحيح ذكي، بطاقات ثلاثية الأبعاد، وامتحانات شاملة.
+                مراجعة شاملة لمنهج الويب <bdi dir="ltr">IT 201</bdi>: ملخصات واضحة لكل محاور الكتاب وفيديوهات <bdi dir="ltr">ASP.NET</bdi> العشرة، مع محرر كود <bdi dir="ltr">HTML + CSS</bdi> مباشر، بطاقات مراجعة، وامتحانات شاملة.
               </p>
             </div>
           </section>
@@ -588,7 +588,7 @@ export default function App() {
                       المحرر المباشر والتحديات العملية (<bdi dir="ltr">HTML + CSS</bdi>)
                     </h2>
                     <p>
-                      اكتب الكود بنفسك وشاهد النتيجة فوراً أثناء الكتابة مع تصحيح ذكي يفحص المخرجات الفعلية ويقبل كل الطرق الصحيحة المكافئة.
+                      اكتب الكود بنفسك وشاهد النتيجة فوراً أثناء الكتابة، وجرّب التحديات العملية للتحقق من حلك.
                     </p>
                   </div>
                   <span className="banner-pill" dir="ltr">
@@ -605,10 +605,10 @@ export default function App() {
                 <div className="section-banner banner-flashcards">
                   <div>
                     <h2>
-                      بطاقات المراجعة ثلاثية الأبعاد (<bdi dir="ltr">3D Flashcards</bdi>)
+                      بطاقات المراجعة (<bdi dir="ltr">Flashcards</bdi>)
                     </h2>
                     <p>
-                      مجموعة ثابتة بدون تكرار تغطي أهم قواعد وأسئلة الامتحان في المحاور الأربعة مع حفظ الإتقان تلقائياً.
+                      راجع أهم القواعد وأسئلة الامتحان في المحاور الأربعة وعلّم على اللي أتقنته.
                     </p>
                   </div>
                   <span className="banner-pill" dir="ltr">
