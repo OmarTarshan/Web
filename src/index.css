@@ -2684,6 +2684,175 @@ body {
   color: #ffffff;
 }
 
+[data-theme="dark"] .web-pdf-action-btn.primary {
+  color: #0f172a;
+}
+
+/* Unit & Master Study-Booklet PDF Bar */
+.unit-pdf-bar {
+  position: relative;
+  width: 100%;
+  background: var(--surface);
+  border: 2px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: var(--shadow-hard);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.unit-pdf-bar.is-featured {
+  margin-bottom: 26px;
+  border-color: var(--sec-accent);
+}
+
+.unit-pdf-accent-strip {
+  height: 5px;
+  width: 100%;
+  background: var(--sec-accent);
+}
+
+.unit-pdf-bar.is-featured .unit-pdf-accent-strip {
+  background: linear-gradient(90deg, var(--html), var(--css), var(--integration), var(--aspnet));
+}
+
+.unit-pdf-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  flex-wrap: wrap;
+}
+
+.unit-pdf-info {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.unit-pdf-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.unit-pdf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--sec-soft);
+  color: var(--sec-accent);
+  border: 1.5px solid var(--sec-accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.unit-pdf-pages-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--code-chip-border);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.unit-pdf-title {
+  font-size: 1.04rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1.45;
+}
+
+.unit-pdf-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.unit-pdf-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.unit-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.unit-pdf-btn:hover {
+  transform: translateY(-1px);
+  background: var(--surface);
+}
+
+.unit-pdf-btn.preview-btn.active {
+  background: var(--sec-soft);
+  border-color: var(--sec-accent);
+  color: var(--sec-accent);
+}
+
+.unit-pdf-btn.download-btn {
+  background: var(--sec-accent);
+  border-color: var(--border-color);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .unit-pdf-btn.download-btn {
+  color: #0f172a;
+  border-color: var(--sec-accent);
+}
+
+.unit-pdf-preview-wrap {
+  width: 100%;
+  padding: 0 16px 16px;
+  border-top: 1.5px dashed var(--code-chip-border);
+  background: var(--surface);
+}
+
+.unit-pdf-preview-wrap .web-pdf-viewer {
+  width: 100%;
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .unit-pdf-main {
+    padding: 13px 14px;
+  }
+  .unit-pdf-actions {
+    width: 100%;
+  }
+  .unit-pdf-btn {
+    flex: 1 1 auto;
+    font-size: 0.79rem;
+    padding: 8px 10px;
+  }
+}
+
 .web-pdf-stage {
   direction: ltr !important;
   background: var(--surface-alt, #f1f5f9);

@@ -21,6 +21,7 @@ import { ExamsView } from './components/ExamsView';
 import { FlashcardsView } from './components/FlashcardsView';
 import { LessonCardView } from './components/LessonCardView';
 import { LiveCompiler } from './components/LiveCompiler';
+import { UnitPdfBar } from './components/UnitPdfBar';
 import { aspnetLessons } from './data/aspnetLessons';
 import { cssLessons } from './data/cssLessons';
 import { htmlLessons } from './data/htmlLessons';
@@ -415,6 +416,16 @@ export default function App() {
             {/* ALL TAB — CLEAN SECTION CARDS */}
             {activeTab === 'all' && (
               <div className="all-sections-wrap">
+                <UnitPdfBar
+                  featured
+                  badge="MASTER REVISION PDF • FULL COURSE"
+                  title="ملخص المراجعة النهائية الشاملة لمنهج IT 201 كاملاً"
+                  subtitle="كتيّب ليلة الامتحان الموحّد: HTML5 + CSS3 + دمج HTML/CSS + ASP.NET Web Forms مع الرسومات التوضيحية وأسئلة الامتحان الإنجليزية."
+                  pageCount={6}
+                  url="./pdfs/IT201_Master_Full_Course_Revision_AR.pdf"
+                  fileName="IT201_Master_Full_Course_Revision_AR.pdf"
+                />
+
                 <div className="group-heading">
                   <h2>المحاور الأساسية للمنهج</h2>
                   <p>اختر أي محور للدخول مباشرة إلى ملخصاته وأمثلته</p>
@@ -501,6 +512,14 @@ export default function App() {
                     HTML5
                   </span>
                 </div>
+                <UnitPdfBar
+                  badge="UNIT 01 • HTML5 PDF BOOKLET"
+                  title="ملخص الوحدة الأولى — لغة HTML5 والربط مع DOM"
+                  subtitle="دليل منظم من الكتاب المرجعي: البنية الأساسية، شجرة DOM، الجداول والقوائم، النماذج وGET/POST، مصائد الامتحان، وأسئلة إنجليزية محلولة."
+                  pageCount={4}
+                  url="./pdfs/IT201_01_HTML_Summary_AR.pdf"
+                  fileName="IT201_01_HTML_Summary_AR.pdf"
+                />
                 {renderLessonList(htmlLessons)}
               </section>
             )}
@@ -521,6 +540,14 @@ export default function App() {
                     CSS3
                   </span>
                 </div>
+                <UnitPdfBar
+                  badge="UNIT 02 • CSS3 PDF BOOKLET"
+                  title="ملخص الوحدة الثانية — لغة التنسيق CSS3 ونموذج الصندوق"
+                  subtitle="المحددات، الألوان وRGBA مقابل Opacity، الخطوط والحدود، مخطط Box Model وFlexbox، الخلفيات، مصائد الامتحان، وأسئلة إنجليزية محلولة."
+                  pageCount={4}
+                  url="./pdfs/IT201_02_CSS_Summary_AR.pdf"
+                  fileName="IT201_02_CSS_Summary_AR.pdf"
+                />
                 {renderLessonList(cssLessons)}
               </section>
             )}
@@ -541,6 +568,14 @@ export default function App() {
                     INTEGRATION
                   </span>
                 </div>
+                <UnitPdfBar
+                  badge="UNIT 03 • HTML + CSS PDF BOOKLET"
+                  title="ملخص الوحدة الثالثة — دمج HTML + CSS وبناء المكونات"
+                  subtitle="طرق الربط الثلاث وهرم الأولوية (Specificity)، بناء Navbar وبطاقات ونماذج متكاملة، قائمة فحص الأخطاء الشائعة، وأسئلة إنجليزية محلولة."
+                  pageCount={3}
+                  url="./pdfs/IT201_03_HTML_CSS_Integration_Summary_AR.pdf"
+                  fileName="IT201_03_HTML_CSS_Integration_Summary_AR.pdf"
+                />
                 {renderLessonList(integrationLessons)}
               </section>
             )}
@@ -574,6 +609,15 @@ export default function App() {
                     </p>
                   </div>
                 </div>
+
+                <UnitPdfBar
+                  badge="UNIT 04 • ASP.NET PDF BOOKLET"
+                  title="ملخص الوحدة الرابعة — ASP.NET Web Forms الشامل"
+                  subtitle="دورة حياة الطلب (IIS / ISAPI / CLR)، Code-Behind، PostBack وIsPostBack، صفحات Master وNested Master، جدول HtmlTable بـ C#، وأدوات التحقق الستة."
+                  pageCount={4}
+                  url="./pdfs/IT201_04_ASPNET_Summary_AR.pdf"
+                  fileName="IT201_04_ASPNET_Summary_AR.pdf"
+                />
 
                 {renderLessonList(aspnetLessons)}
               </section>
