@@ -12,7 +12,6 @@ const H_TITLE = 'المراجعة النهائية الشاملة لمنهج <sp
 const H_SUB = 'HTML5 · CSS3 · HTML+CSS Integration · ASP.NET Web Forms (ليلة الامتحان)';
 
 export const UNIT5_MASTER_PAGES = [
-  // ==================== PAGE 1: HTML PART 1 ====================
   {
     pageNum: 1,
     unitHeaderTitle: H_TITLE,
@@ -69,7 +68,6 @@ export const UNIT5_MASTER_PAGES = [
     `
   },
 
-  // ==================== PAGE 2: HTML PART 2 + HTML Q&A ====================
   {
     pageNum: 2,
     unitHeaderTitle: H_TITLE,
@@ -109,7 +107,6 @@ export const UNIT5_MASTER_PAGES = [
     `
   },
 
-  // ==================== PAGE 3: CSS COMPLETE + BOX MODEL & FLEXBOX SVGs ====================
   {
     pageNum: 3,
     unitHeaderTitle: H_TITLE,
@@ -150,7 +147,6 @@ export const UNIT5_MASTER_PAGES = [
     `
   },
 
-  // ==================== PAGE 4: HTML + CSS INTEGRATION ====================
   {
     pageNum: 4,
     unitHeaderTitle: H_TITLE,
@@ -188,7 +184,6 @@ export const UNIT5_MASTER_PAGES = [
     `
   },
 
-  // ==================== PAGE 5: ASP.NET PART 1 ====================
   {
     pageNum: 5,
     unitHeaderTitle: H_TITLE,
@@ -233,7 +228,6 @@ export const UNIT5_MASTER_PAGES = [
     `
   },
 
-  // ==================== PAGE 6: ASP.NET PART 2 + FINAL Q&A ====================
   {
     pageNum: 6,
     unitHeaderTitle: H_TITLE,

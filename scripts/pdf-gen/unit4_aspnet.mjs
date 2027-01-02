@@ -5,7 +5,6 @@ const H_TITLE = 'الوحدة الرابعة: ملخص شامل لـ <span class
 const H_SUB = 'IIS/ISAPI/CLR · Code-Behind · PostBack · Master Pages · HtmlTable · Validation';
 
 export const UNIT4_ASPNET_PAGES = [
-  // ==================== PAGE 1 ====================
   {
     pageNum: 1,
     unitHeaderTitle: H_TITLE,
@@ -62,7 +61,6 @@ export const UNIT4_ASPNET_PAGES = [
     `
   },
 
-  // ==================== PAGE 2 ====================
   {
     pageNum: 2,
     unitHeaderTitle: H_TITLE,
@@ -123,7 +121,6 @@ export const UNIT4_ASPNET_PAGES = [
     `
   },
 
-  // ==================== PAGE 3 ====================
   {
     pageNum: 3,
     unitHeaderTitle: H_TITLE,
@@ -207,7 +204,6 @@ function checkDiv5(s, args) {
     `
   },
 
-  // ==================== PAGE 4 ====================
   {
     pageNum: 4,
     unitHeaderTitle: H_TITLE,

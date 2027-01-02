@@ -7,7 +7,6 @@
   --text: #0f172a;
   --text-muted: #475569;
 
-  /* Distinct Web Dev Multi-Color Pillar Palette (Light Mode) */
   --html: #ea580c;
   --html-soft: #ffedd5;
   --css: #0284c7;
@@ -47,7 +46,6 @@
   --text: #f8fafc;
   --text-muted: #94a3b8;
 
-  /* Crisp Luminous Accents on Charcoal/Slate — Zero Muddy Washes */
   --html: #fb923c;
   --html-soft: rgba(251, 146, 60, 0.14);
   --css: #38bdf8;
@@ -72,7 +70,6 @@
   --code-chip-border: rgba(148, 163, 184, 0.28);
   --code-chip-text: #e2e8f0;
 
-  /* Clean Soft Dark Elevation — Zero Ugly White Hard Offset Shadows */
   --shadow-hard: 0 6px 20px rgba(2, 6, 23, 0.55);
   --shadow-sm: 0 3px 10px rgba(2, 6, 23, 0.45);
 }
@@ -123,7 +120,6 @@ body {
   padding: 0 16px;
 }
 
-/* Subtle BiDi-Safe Inline Code Chips */
 .code-chip-wrap {
   unicode-bidi: isolate;
   display: inline;
@@ -162,7 +158,6 @@ body {
   color: var(--text);
 }
 
-/* Syntax Highlighting Tokens */
 .tok-comment { color: #64748b; font-style: italic; }
 .tok-tag { color: #fb923c; font-weight: 600; }
 .tok-attr { color: #38bdf8; }
@@ -171,7 +166,6 @@ body {
 .tok-prop { color: #7dd3fc; }
 .tok-number { color: #fbbf24; }
 
-/* Top Header */
 .top-header {
   background-color: var(--surface);
   border-bottom: 2px solid var(--border-color);
@@ -370,7 +364,6 @@ body {
   color: var(--text);
 }
 
-/* Search Panel */
 .search-panel {
   border-top: 2px solid var(--border-color);
   background-color: var(--surface-alt);
@@ -411,7 +404,6 @@ body {
   display: flex;
 }
 
-/* Mobile Drawer */
 .mobile-drawer {
   border-top: 2px solid var(--border-color);
   background: var(--surface);
@@ -455,14 +447,12 @@ body {
   border-color: var(--css);
 }
 
-/* Main Layout */
 .main-content {
   flex: 1;
   padding-top: 22px;
   padding-bottom: 44px;
 }
 
-/* Hero Card */
 .hero-card {
   background: var(--surface);
   border: 2px solid var(--border-color);
@@ -513,7 +503,6 @@ body {
   max-width: 78ch;
 }
 
-/* Section Cards Overview Grid on "الكل" */
 .group-heading {
   margin-bottom: 14px;
 }
@@ -614,7 +603,6 @@ body {
   margin-top: 4px;
 }
 
-/* Section Banner */
 .section-banner {
   background: var(--surface);
   border: 2px solid var(--border-color);
@@ -674,7 +662,6 @@ body {
   opacity: 0.94;
 }
 
-/* Neo Card & Lesson Card */
 .cards-stack {
   display: flex;
   flex-direction: column;
@@ -764,7 +751,6 @@ body {
   margin-bottom: 14px;
 }
 
-/* Video Embed Module & Local PDF Material Module for ASP.NET */
 .pdf-pill {
   display: inline-flex;
   align-items: center;
@@ -991,7 +977,6 @@ body {
   color: var(--text);
 }
 
-/* Structured Concept Mini-Cards Grid */
 .concept-cards-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1041,7 +1026,6 @@ body {
   min-width: 0;
 }
 
-/* Live Visual Demo inside Lesson Cards */
 .lesson-demo-box {
   margin: 14px 0;
   border-radius: 11px;
@@ -1092,7 +1076,6 @@ body {
   background: #ffffff;
 }
 
-/* Tables */
 .table-wrap {
   max-width: 100%;
   overflow-x: auto;
@@ -1123,7 +1106,6 @@ body {
   border-bottom: none;
 }
 
-/* Code Blocks */
 .code-block {
   margin: 14px 0;
   border-radius: 11px;
@@ -1220,7 +1202,6 @@ body {
   margin-top: 2px;
 }
 
-/* Shared Buttons & Pills */
 .pill-group {
   display: flex;
   align-items: center;
@@ -1339,7 +1320,6 @@ body {
   font-size: 0.96rem;
 }
 
-/* Live Compiler */
 .compiler-shell {
   display: flex;
   flex-direction: column;
@@ -1421,7 +1401,6 @@ body {
   color: var(--text);
 }
 
-/* Interactive Visual Requirements Checklist */
 .checklist-section {
   margin-bottom: 16px;
 }
@@ -1518,7 +1497,6 @@ body {
   color: var(--err);
 }
 
-/* Flexible Editor Mode Strip (Split vs Single-Box) */
 .editor-mode-strip {
   display: flex;
   align-items: center;
@@ -1815,7 +1793,6 @@ body {
   background: #ffffff;
 }
 
-/* 3D Flip Flashcards */
 .flashcards-wrap {
   display: flex;
   flex-direction: column;
@@ -1970,7 +1947,6 @@ body {
   color: var(--ok);
 }
 
-/* Exams */
 .exam-setup-title {
   font-size: 1.14rem;
   font-weight: 900;
@@ -2251,7 +2227,6 @@ body {
   border-radius: 8px;
 }
 
-/* Bookmarks Modal */
 .saved-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -2346,7 +2321,6 @@ body {
   padding: 24px 16px;
 }
 
-/* Sharp Engineering Credit Card (ASP.NET — Eng. Mahmoud Al Ojaly) */
 .credit-card {
   display: flex;
   align-items: stretch;
@@ -2418,7 +2392,6 @@ body {
   font-weight: 900;
 }
 
-/* Clear Bold Footer */
 .site-footer {
   background: var(--surface);
   border-top: 2px solid var(--border-color);
@@ -2468,7 +2441,6 @@ body {
   color: var(--html);
 }
 
-/* Responsive */
 @media (max-width: 1260px) {
   .brand-title {
     display: none;
@@ -2579,7 +2551,6 @@ body {
   }
 }
 
-/* Inline pdf.js Canvas Viewer */
 .web-pdf-viewer {
   margin-top: 10px;
   border: 2px solid var(--ink);
@@ -2688,7 +2659,6 @@ body {
   color: #0f172a;
 }
 
-/* Unit & Master Study-Booklet PDF Bar */
 .unit-pdf-bar {
   position: relative;
   width: 100%;

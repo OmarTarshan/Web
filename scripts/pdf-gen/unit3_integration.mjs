@@ -5,7 +5,6 @@ const H_TITLE = 'الوحدة الثالثة: دمج <span class="ltr" dir="ltr"
 const H_SUB = 'طرق الربط الثلاث · أولوية التطبيق · استهداف المحددات · مكونات عملية ومصائد';
 
 export const UNIT3_INTEGRATION_PAGES = [
-  // ==================== PAGE 1 ====================
   {
     pageNum: 1,
     unitHeaderTitle: H_TITLE,
@@ -71,7 +70,6 @@ export const UNIT3_INTEGRATION_PAGES = [
     `
   },
 
-  // ==================== PAGE 2 ====================
   {
     pageNum: 2,
     unitHeaderTitle: H_TITLE,
@@ -151,7 +149,6 @@ ul.nav li a:hover { background: #0f766e; }</pre>
     `
   },
 
-  // ==================== PAGE 3 ====================
   {
     pageNum: 3,
     unitHeaderTitle: H_TITLE,

@@ -5,7 +5,6 @@ const H_TITLE = 'الوحدة الثانية: ملخص شامل للغة <span c
 const H_SUB = 'المحددات · الألوان والخطوط · الحدود · Box Model · الخلفيات و Flexbox';
 
 export const UNIT2_CSS_PAGES = [
-  // ==================== PAGE 1 ====================
   {
     pageNum: 1,
     unitHeaderTitle: H_TITLE,
@@ -67,7 +66,6 @@ p.note { color: #be123c; font-weight: 700; }</pre>
     `
   },
 
-  // ==================== PAGE 2 ====================
   {
     pageNum: 2,
     unitHeaderTitle: H_TITLE,
@@ -135,7 +133,6 @@ p.note { color: #be123c; font-weight: 700; }</pre>
     `
   },
 
-  // ==================== PAGE 3 ====================
   {
     pageNum: 3,
     unitHeaderTitle: H_TITLE,
@@ -205,7 +202,6 @@ p.note { color: #be123c; font-weight: 700; }</pre>
     `
   },
 
-  // ==================== PAGE 4 ====================
   {
     pageNum: 4,
     unitHeaderTitle: H_TITLE,

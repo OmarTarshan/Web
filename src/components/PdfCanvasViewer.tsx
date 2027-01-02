@@ -30,7 +30,6 @@ async function loadPdfJs(): Promise<PdfJsModule> {
       );
       pdfjsLib.GlobalWorkerOptions.workerPort = sharedWorker;
     } catch {
-      // Fallback on restricted WebViews
     }
   }
   return pdfjsLib;
@@ -120,7 +119,6 @@ const PdfPageSlot: React.FC<PdfPageSlotProps> = React.memo(
           if (!cancelled) setRenderedKey(targetKey);
         } catch (err: unknown) {
           if ((err as { name?: string })?.name !== 'RenderingCancelledException') {
-            // ignore
           }
         }
       };

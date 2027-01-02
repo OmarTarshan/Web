@@ -52,7 +52,6 @@ ${singleCode}
 </html>`;
   }
 
-  // Split mode: auto-link CSS box AND seamlessly support <style> or inline style inside HTML box
   const trimmedHtml = htmlCode.trim();
   if (/<!doctype|<html[\s>]/i.test(trimmedHtml)) {
     if (/<\/head>/i.test(trimmedHtml)) {
@@ -80,7 +79,6 @@ export function LiveCompiler() {
   const [editorMode, setEditorMode] = useState<'split' | 'single'>('split');
   const [challengeIdx, setChallengeIdx] = useState(0);
 
-  // Strictly empty initial values — guidance is ONLY in clean LTR placeholder attributes
   const [htmlCode, setHtmlCode] = useState('');
   const [cssCode, setCssCode] = useState('');
   const [singleCode, setSingleCode] = useState('');
@@ -105,7 +103,6 @@ export function LiveCompiler() {
     try {
       localStorage.setItem(SOLVED_KEY, JSON.stringify(solvedIds));
     } catch {
-      // ignore storage errors
     }
   }, [solvedIds]);
 
@@ -171,7 +168,6 @@ export function LiveCompiler() {
 
   return (
     <div className="compiler-shell">
-      {/* Top Mode Switcher */}
       <div className="compiler-mode-bar">
         <div className="pill-group">
           <button
@@ -199,7 +195,6 @@ export function LiveCompiler() {
         )}
       </div>
 
-      {/* Upgraded Structured Challenge / Task Card */}
       {mode === 'challenges' && (
         <div className="neo-card challenge-panel">
           <div className="challenge-selector">
@@ -235,7 +230,6 @@ export function LiveCompiler() {
             </p>
           </div>
 
-          {/* Interactive Visual Requirements Checklist */}
           <div className="checklist-section">
             <div className="checklist-head">
               <span className="checklist-label">قائمة المتطلبات (تتحدث تلقائياً عند التحقق)</span>
@@ -335,7 +329,6 @@ export function LiveCompiler() {
         </div>
       )}
 
-      {/* Flexible Editor Mode Toggle + Concise Helper Note */}
       <div className="editor-mode-strip">
         <div className="editor-mode-toggle" role="tablist" aria-label="وضع المحرر">
           <button
@@ -372,7 +365,6 @@ export function LiveCompiler() {
         </div>
       </div>
 
-      {/* Split-Screen Live Editor & Preview */}
       <div className="compiler-workspace">
         <div className="editors-column">
           {editorMode === 'split' ? (

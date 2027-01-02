@@ -1,6 +1,3 @@
-// IT 201 Study-Booklet PDF Template (based strictly on approved PDF_Design_Test template)
-// Zero university or faculty names. Strict BiDi/LTR isolation for all tags, code, and English questions.
-
 export const BOOKLET_CSS = `
 @page {
   size: A4;

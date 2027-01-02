@@ -1,6 +1,3 @@
-// Custom crisp inline SVG diagrams for IT 201 (HTML, CSS, Integration, ASP.NET)
-// All SVGs enforce LTR coordinates with clean spacing and zero overlapping labels.
-
 export const SVG_HTML_DOM_TREE = `
 <svg viewBox="0 0 700 142" width="680" xmlns="http://www.w3.org/2000/svg" style="font-family:'Segoe UI',sans-serif">
   <defs>

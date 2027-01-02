@@ -5,7 +5,6 @@ const H_TITLE = 'الوحدة الأولى: ملخص شامل للغة <span cla
 const H_SUB = 'الهيكل الأساسي · الوسوم · الجداول والقوائم · النماذج · الربط مع DOM';
 
 export const UNIT1_HTML_PAGES = [
-  // ==================== PAGE 1 ====================
   {
     pageNum: 1,
     unitHeaderTitle: H_TITLE,
@@ -84,7 +83,6 @@ export const UNIT1_HTML_PAGES = [
     `
   },
 
-  // ==================== PAGE 2 ====================
   {
     pageNum: 2,
     unitHeaderTitle: H_TITLE,
@@ -165,7 +163,6 @@ export const UNIT1_HTML_PAGES = [
     `
   },
 
-  // ==================== PAGE 3 ====================
   {
     pageNum: 3,
     unitHeaderTitle: H_TITLE,
@@ -237,7 +234,6 @@ function displayResult() {
     `
   },
 
-  // ==================== PAGE 4 ====================
   {
     pageNum: 4,
     unitHeaderTitle: H_TITLE,

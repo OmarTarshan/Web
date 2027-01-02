@@ -1,6 +1,3 @@
-// Master Generator for all 5 IT 201 Study-Booklet PDFs
-// Usage: node Web/scripts/pdf-gen/generate_all.mjs
-
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';

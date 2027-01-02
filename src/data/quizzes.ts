@@ -1,7 +1,6 @@
 import { ExamDefinition, QuizQuestion } from '../types';
 
 export const quizQuestions: QuizQuestion[] = [
-  // HTML (10 questions)
   {
     id: 'q-html-01',
     category: 'html',
@@ -114,7 +113,6 @@ export const quizQuestions: QuizQuestion[] = [
     explanation: 'نصل للعنصر بمعرّفه الفريد عبر `document.getElementById("myHeader")` (بدون `#`) ونعدّل محتواه عبر `.innerHTML`.'
   },
 
-  // CSS (10 questions)
   {
     id: 'q-css-01',
     category: 'css',
@@ -231,7 +229,6 @@ export const quizQuestions: QuizQuestion[] = [
     explanation: 'الخاصية `border-top-left-radius` تدوّر الزاوية العلوية اليسرى فقط، بينما `border-radius` تدوّر الزوايا الأربع.'
   },
 
-  // HTML + CSS Integration (8 questions)
   {
     id: 'q-int-01',
     category: 'integration',
@@ -327,7 +324,6 @@ export const quizQuestions: QuizQuestion[] = [
     explanation: 'ملف الـ `External CSS` يحتوي فقط على قواعد `CSS` خالصة ولا يحتوي على أي كود `HTML`.'
   },
 
-  // ASP.NET (12 questions)
   {
     id: 'q-asp-01',
     category: 'aspnet',

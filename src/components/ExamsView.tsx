@@ -46,7 +46,6 @@ export function ExamsView({
       selectedExam.category === 'all'
         ? [...quizQuestions]
         : quizQuestions.filter((q) => q.category === selectedExam.category);
-    // Deterministic slice for clean, repeatable study (balanced across pillars if 'all')
     let chosen: QuizQuestion[];
     if (selectedExam.category === 'all') {
       const byCat = {
@@ -235,7 +234,6 @@ export function ExamsView({
     );
   }
 
-  // Result Phase
   const correctCount = questions.filter((q) => answers[q.id] === q.answerIndex).length;
   const pct = Math.round((correctCount / questions.length) * 100);
 

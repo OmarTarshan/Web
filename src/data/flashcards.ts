@@ -1,7 +1,6 @@
 import { FlashcardItem } from '../types';
 
 export const flashcards: FlashcardItem[] = [
-  // HTML (7 cards)
   {
     id: 'fc-html-01',
     category: 'html',
@@ -46,7 +45,6 @@ export const flashcards: FlashcardItem[] = [
     code: 'document.getElementById("myHeader").innerHTML = "Updated!";'
   },
 
-  // CSS (7 cards)
   {
     id: 'fc-css-01',
     category: 'css',
@@ -91,7 +89,6 @@ export const flashcards: FlashcardItem[] = [
     back: '`normal` يكافئ `400`، و`bold` يكافئ `700` (والقيم الرقمية تتدرج من `100` إلى `900`).'
   },
 
-  // HTML + CSS Integration (6 cards)
   {
     id: 'fc-int-01',
     category: 'integration',
@@ -130,7 +127,6 @@ export const flashcards: FlashcardItem[] = [
     back: 'نضيف الخاصية `border-collapse: collapse;` على محدد `table` في `CSS`.'
   },
 
-  // ASP.NET (8 cards)
   {
     id: 'fc-asp-01',
     category: 'aspnet',

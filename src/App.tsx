@@ -153,7 +153,6 @@ export default function App() {
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch {
-      // ignore
     }
   }, [theme]);
 
@@ -161,7 +160,6 @@ export default function App() {
     try {
       localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks));
     } catch {
-      // ignore
     }
   }, [bookmarks]);
 
@@ -235,7 +233,6 @@ export default function App() {
 
   return (
     <div className={`app-root ${currentTabMeta ? currentTabMeta.themeClass : 'theme-all'}`}>
-      {/* Top Sticky Neo-Brutalist Header */}
       <header className="top-header">
         <div className="container header-bar">
           <button
@@ -313,7 +310,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Collapsible Search Panel */}
         {searchOpen && (
           <div className="search-panel">
             <div className="container search-panel-inner">
@@ -341,7 +337,6 @@ export default function App() {
           </div>
         )}
 
-        {/* Mobile Drawer */}
         {drawerOpen && (
           <div className="mobile-drawer">
             <div className="container drawer-inner">
@@ -364,7 +359,6 @@ export default function App() {
       </header>
 
       <main className="container main-content">
-        {/* Hero Card (shown on "الكل") */}
         {activeTab === 'all' && !searchQuery && (
           <section className="hero-card">
             <div className="hero-pillar-bar" aria-hidden="true">
@@ -387,7 +381,6 @@ export default function App() {
           </section>
         )}
 
-        {/* Search Results View */}
         {searchQuery.trim() ? (
           <section className="search-results-section">
             <div className="section-banner banner-ink">
@@ -413,7 +406,6 @@ export default function App() {
           </section>
         ) : (
           <>
-            {/* ALL TAB — CLEAN SECTION CARDS */}
             {activeTab === 'all' && (
               <div className="all-sections-wrap">
                 <UnitPdfBar
@@ -496,7 +488,6 @@ export default function App() {
               </div>
             )}
 
-            {/* HTML TAB */}
             {activeTab === 'html' && (
               <section className="tab-panel theme-html">
                 <div className="section-banner banner-html">
@@ -524,7 +515,6 @@ export default function App() {
               </section>
             )}
 
-            {/* CSS TAB */}
             {activeTab === 'css' && (
               <section className="tab-panel theme-css">
                 <div className="section-banner banner-css">
@@ -552,7 +542,6 @@ export default function App() {
               </section>
             )}
 
-            {/* HTML + CSS INTEGRATION TAB */}
             {activeTab === 'integration' && (
               <section className="tab-panel theme-integration">
                 <div className="section-banner banner-integration">
@@ -580,7 +569,6 @@ export default function App() {
               </section>
             )}
 
-            {/* ASP.NET TAB */}
             {activeTab === 'aspnet' && (
               <section className="tab-panel theme-aspnet">
                 <div className="section-banner banner-aspnet">
@@ -623,7 +611,6 @@ export default function App() {
               </section>
             )}
 
-            {/* LIVE COMPILER TAB */}
             {activeTab === 'compiler' && (
               <section className="tab-panel theme-compiler">
                 <div className="section-banner banner-compiler">
@@ -643,7 +630,6 @@ export default function App() {
               </section>
             )}
 
-            {/* FLASHCARDS TAB */}
             {activeTab === 'flashcards' && (
               <section className="tab-panel theme-flashcards">
                 <div className="section-banner banner-flashcards">
@@ -674,7 +660,6 @@ export default function App() {
               </section>
             )}
 
-            {/* EXAMS TAB */}
             {activeTab === 'exams' && (
               <section className="tab-panel theme-exams">
                 <div className="section-banner banner-exams">
@@ -706,7 +691,6 @@ export default function App() {
         )}
       </main>
 
-      {/* Clean Minimal Footer */}
       <footer className="site-footer">
         <div className="container footer-inner">
           <span className="footer-dua">دعواتكم 🤍</span>
@@ -724,7 +708,6 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Bookmarks Modal */}
       <BookmarksModal
         open={bookmarksOpen}
         bookmarks={bookmarks}

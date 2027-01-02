@@ -45,7 +45,6 @@ export function FlashcardsView({
     try {
       localStorage.setItem(MASTERED_KEY, JSON.stringify(mastered));
     } catch {
-      // ignore
     }
   }, [mastered]);
 

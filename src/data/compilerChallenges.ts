@@ -1,9 +1,5 @@
 import { CompilerChallenge, ValidationCheck, ValidationResult } from '../types';
 
-/**
- * Helper: resolves any CSS color string (named, hex, rgb, hsl) into the
- * browser's canonical computed rgb(...) / rgba(...) string inside the iframe.
- */
 function resolveColor(doc: Document, win: Window, cssColor: string): string {
   const probe = doc.createElement('span');
   probe.style.color = cssColor;

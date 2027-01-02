@@ -82,13 +82,11 @@ function VisualDemoPreview({
     }
   }
 
-  // Prevent form submissions or "#" links inside the preview iframe from navigating
   const safeScript = `<script>document.addEventListener('submit',function(e){e.preventDefault();});document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a'):null;if(a&&a.getAttribute('href')==='#')e.preventDefault();});</script>`;
   const baseStyle = `<style>*{box-sizing:border-box;}html,body{direction:ltr;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;padding:12px 14px;background:#ffffff;color:#0f172a;line-height:1.5;}${rawCss}</style>`;
 
   let doc: string;
   if (/<!DOCTYPE\s+html>/i.test(rawHtml) || /<html\b/i.test(rawHtml)) {
-    // Full HTML document from codeExample: strip missing external styles.css and inject safe preview style
     const cleaned = rawHtml.replace(/<link[^>]+href=["']styles\.css["'][^>]*>/gi, '');
     doc = cleaned.includes('</head>')
       ? cleaned.replace('</head>', `${baseStyle}</head>`)
@@ -165,7 +163,6 @@ export function LessonCardView({
         {lesson.subtitle}
       </p>
 
-      {/* Inline Embedded YouTube Video Player (Lazy-loaded on click) */}
       {lesson.videoId && lesson.videoTitle && (
         <div className="video-module">
           <div className="video-callout">
@@ -201,7 +198,6 @@ export function LessonCardView({
         </div>
       )}
 
-      {/* Local ASP.NET Material File (Inline PDF Viewer + Direct Download) */}
       {lesson.materialFile && (
         <div className="material-module">
           <div className="material-bar">
@@ -246,12 +242,10 @@ export function LessonCardView({
         </div>
       )}
 
-      {/* Highlighted Summary Callout */}
       <div className="summary-box">
         <RichText text={lesson.summary} />
       </div>
 
-      {/* Structured Concept Cards instead of plain bullet walls */}
       <div className="concept-cards-grid">
         {lesson.keyPoints.map((pt, i) => (
           <div key={i} className="concept-mini-card">
